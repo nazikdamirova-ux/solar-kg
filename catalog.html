@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Каталог оборудования простыми словами — Kün Solar</title>
+  <meta name="description" content="Солнечные панели, гибридные инверторы, аккумуляторы LiFePO4, тепловые насосы — что каждое устройство дает вам. Цены в сомах.">
+
+  <meta property="og:title" content="Каталог оборудования простыми словами — Kün Solar">
+  <meta property="og:description" content="Панели, инверторы, аккумуляторы и тепловые насосы — что каждое устройство дает вам. Цены в сомах.">
+  <meta property="og:image" content="img/og-ru.png">
+
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ru" href="catalog.html">
+  <link rel="alternate" hreflang="ky" href="ky/catalog.html">
+  <link rel="alternate" hreflang="en" href="en/catalog.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+
+  <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Kün Solar</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html#limit">Лимит 3 кВт</a>
+        <a href="index.html#winter">На зиму</a>
+        <a href="index.html#calc">Расчет</a>
+        <a href="index.html#packages">Пакеты</a>
+        <a class="nav__active" href="catalog.html">Каталог</a>
+        <a href="index.html#faq">Вопросы</a>
+        <a class="btn btn--wa nav__mobile" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
+          <img src="img/whatsapp.svg" alt="" width="20" height="20"> Написать в WhatsApp
+        </a>
+        <a class="nav__mobile nav__phone js-phone" href="#">Телефон</a>
+        <button class="theme-toggle nav__theme" type="button"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i> Сменить тему</button>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Язык">
+          <span class="lang__current" title="Русский">RU</span>
+          <a href="ky/catalog.html" lang="ky" hreflang="ky" title="Кыргызча">KY</a>
+          <a href="en/catalog.html" lang="en" hreflang="en" title="English">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i></button>
+        <a class="btn btn--wa btn--small header__wa" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
+          <img src="img/whatsapp.svg" alt="" width="18" height="18"> WhatsApp
+        </a>
+        <button class="menu-button" type="button" aria-label="Меню" aria-expanded="false">
+          <i data-lucide="menu" class="menu-button__open"></i>
+          <i data-lucide="x" class="menu-button__close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Каталог</p>
+        <h1>Оборудование простыми словами</h1>
+        <p class="lead">Что каждое устройство дает вам. Характеристики — мелким шрифтом для специалистов.</p>
+      </div>
+    </section>
+
+    <section class="section catalog">
+      <div class="container">
+
+        <!-- Фильтр: data-filter у кнопки должен совпадать со словом в data-tags у товара -->
+        <div class="filters">
+          <button class="filter filter--active" type="button" data-filter="all">Все</button>
+          <button class="filter" type="button" data-filter="outages">Против отключений</button>
+          <button class="filter" type="button" data-filter="coal">Без угля</button>
+          <button class="filter" type="button" data-filter="farm">Ферма и дача</button>
+          <button class="filter" type="button" data-filter="savings">Экономия</button>
+        </div>
+
+        <!-- Товары. Цены меняйте прямо в карточках (и в ky/catalog.html) -->
+        <div class="products">
+
+          <article class="product card" data-tags="outages coal farm savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="solar-panel"></i></span> Солнечная панель</div>
+            <h2>Собирает энергию даже зимой</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Стекло 3,2 мм — держит град до 25 мм</li>
+              <li><i data-lucide="check"></i> Служит 25 лет и больше</li>
+            </ul>
+            <p class="product__specs">N-type, 580 Вт, КПД от 22%, 2278 × 1134 мм</p>
+            <div class="product__bottom">
+              <p class="product__price">от 9 900 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: солнечная панель 580 Вт. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Гибридный инвертор</div>
+            <h2>«Мозг» станции: сам выбирает источник</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Переход на аккумулятор за 0,01 с</li>
+              <li><i data-lucide="check"></i> Управление в телефоне</li>
+            </ul>
+            <p class="product__specs">Однофазный, 6 кВт, 2 MPPT, Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">от 79 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: гибридный инвертор 6 кВт. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Гибридный инвертор</div>
+            <h2>Для больших домов с электроотоплением</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Тянет отопление и зарядку авто</li>
+              <li><i data-lucide="check"></i> Мощность можно наращивать</li>
+            </ul>
+            <p class="product__specs">Трехфазный, 12 кВт, 2 MPPT, параллельная работа</p>
+            <div class="product__bottom">
+              <p class="product__price">от 175 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: трехфазный гибридный инвертор 12 кВт. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="battery-full"></i></span> Аккумулятор</div>
+            <h2>Запас света на ночь и отключения</h2>
+            <ul>
+              <li><i data-lucide="check"></i> LiFePO4 — безопасная химия, не горит</li>
+              <li><i data-lucide="check"></i> 6000+ циклов — около 15 лет</li>
+            </ul>
+            <p class="product__specs">LiFePO4, 5 кВт·ч, 51,2 В, модульный</p>
+            <div class="product__bottom">
+              <p class="product__price">от 89 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: аккумулятор LiFePO4 5 кВт·ч. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="server"></i></span> Аккумулятор</div>
+            <h2>Сутки без сети для всего дома</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Для долгих отключений и ферм</li>
+              <li><i data-lucide="check"></i> Растет вместе с потребностями</li>
+            </ul>
+            <p class="product__specs">LiFePO4, 16 кВт·ч, стоечный, BMS с Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">от 265 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: аккумулятор LiFePO4 16 кВт·ч. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="thermometer-sun"></i></span> Тепловой насос</div>
+            <h2>Тепло из уличного воздуха вместо угля</h2>
+            <ul>
+              <li><i data-lucide="check"></i> 1 кВт·ч света — до 3–4 кВт·ч тепла</li>
+              <li><i data-lucide="check"></i> Ни золы, ни копоти</li>
+            </ul>
+            <p class="product__specs">Воздух — вода, 9 кВт, работа до −25 °C</p>
+            <div class="product__bottom">
+              <p class="product__price">от 390 000 сом за комплект</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: тепловой насос 9 кВт. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="flame"></i></span> Гибридный котел</div>
+            <h2>Греет от солнца днем, от сети ночью</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Простой переход с угля</li>
+              <li><i data-lucide="check"></i> Ставится рядом со старым котлом</li>
+            </ul>
+            <p class="product__specs">Электрокотел 6–12 кВт с управлением от инвертора</p>
+            <div class="product__bottom">
+              <p class="product__price">от 45 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: гибридный электрокотел. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="gauge"></i></span> Двунаправленный счетчик</div>
+            <h2>Учет энергии в обе стороны</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Видно, сколько взяли и отдали в сеть</li>
+              <li><i data-lucide="check"></i> Поможем с документами в РЭС</li>
+            </ul>
+            <p class="product__specs">Двунаправленный счетчик, согласование и установка</p>
+            <div class="product__bottom">
+              <p class="product__price">от 18 000 сом за комплект</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: двунаправленный счетчик и оформление. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="plug-zap"></i></span> Зарядка электромобиля</div>
+            <h2>Заряжайте машину от солнца</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Для китайских и европейских авто</li>
+              <li><i data-lucide="check"></i> Дома, без очередей</li>
+            </ul>
+            <p class="product__specs">7 кВт, Type 2 или GB/T, Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">от 39 000 сом/шт.</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: зарядная станция для электромобиля 7 кВт. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="droplets"></i></span> Солнечный насос</div>
+            <h2>Вода для скота и полива без проводов</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Не нужна линия электропередач</li>
+              <li><i data-lucide="check"></i> Для кошар и пастбищ</li>
+            </ul>
+            <p class="product__specs">Погружной 1,1–2,2 кВт, MPPT, подъем до 100 м</p>
+            <div class="product__bottom">
+              <p class="product__price">от 59 000 сом за комплект</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: солнечный насос для скважины. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages coal farm savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="wrench"></i></span> Крепления</div>
+            <h2>Держат панели на ветру и под снегом</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Алюминий и оцинковка — не ржавеют</li>
+              <li><i data-lucide="check"></i> Для любой крыши и для земли</li>
+            </ul>
+            <p class="product__specs">Алюминий или сталь, расчет на ветер и снег</p>
+            <div class="product__bottom">
+              <p class="product__price">от 2 900 сом за панель</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: крепления для панелей. Подскажите цену и наличие.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Узнать наличие
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="smartphone"></i></span> Мониторинг</div>
+            <h2>Вся станция — в телефоне</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Выработка, заряд и экономия</li>
+              <li><i data-lucide="check"></i> Уведомление, когда пропала сеть</li>
+            </ul>
+            <p class="product__specs">Wi-Fi или 4G, приложение для iOS и Android</p>
+            <div class="product__bottom">
+              <p class="product__price">Входит в каждый пакет</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Интересует: мониторинг станции в телефоне.">
+                <img src="img/whatsapp.svg" alt="" width="18" height="18"> Задать вопрос
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="catalog-hint">
+          <div>
+            <h2>Не хотите собирать сами?</h2>
+            <p>Готовый пакет: всё совместимо, цена под ключ.</p>
+          </div>
+          <a class="btn btn--sun" href="index.html#packages">Смотреть пакеты <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <p class="catalog-note">Цены ориентировочные. Точную стоимость фиксируем в договоре после выезда инженера.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============ ПОДВАЛ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo logo--light" href="index.html">
+          <img src="img/logo.svg" alt="" width="36" height="36">
+          <span>Kün Solar</span>
+        </a>
+        <p class="footer__text">Солнечные станции под ключ: Бишкек, Чуйская область и регионы Кыргызстана.</p>
+        <p class="footer__small">Цены ориентировочные. Точную стоимость фиксируем в договоре после выезда инженера.</p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Разделы</h2>
+        <ul class="footer__list">
+          <li><a href="index.html#winter">На зиму</a></li>
+          <li><a href="index.html#calc">Расчет</a></li>
+          <li><a href="index.html#packages">Пакеты</a></li>
+          <li><a href="index.html#coal">Без угля</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="index.html#faq">Вопросы</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Контакты</h2>
+        <ul class="footer__list">
+          <li><img src="img/whatsapp.svg" alt="" width="18" height="18"> <a href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">WhatsApp</a></li>
+          <li><i data-lucide="phone"></i> <a class="js-phone" href="#">Телефон</a></li>
+          <!-- ЗАМЕНИТЬ: адрес и часы работы -->
+          <li><i data-lucide="map-pin"></i> г. Бишкек</li>
+          <li><i data-lucide="clock"></i> Пн–Сб, 9:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© 2026 Kün Solar</span>
+      <span class="footer__langs">
+        <a href="ky/catalog.html" lang="ky" hreflang="ky">Кыргызча</a>
+        <a href="en/catalog.html" lang="en" hreflang="en">English</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn--sun" href="index.html#calc"><i data-lucide="calculator"></i> Расчет</a>
+    <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
+      <img src="img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
+    </a>
+  </div>
+
+
+  <!-- Иконки: библиотека Lucide (https://lucide.dev), лежит в js/lucide.min.js -->
+  <script src="js/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
