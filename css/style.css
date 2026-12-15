@@ -17,6 +17,8 @@
    15. Вопросы (FAQ)
    16. Призыв в конце и подвал
    17. Страница каталога
+   17а. Фото в карточках и зарядка электромобиля
+   17б. Окно заявки
    18. Появление блоков и наведение мышью
    19. Планшеты и телефоны
    20. Темная тема
@@ -2868,6 +2870,368 @@ p {
 }
 
 
+/* ---------- 17б. Окно заявки (js/lead.js) ----------
+   Открывается кнопками с data-lead. Это <dialog>: браузер сам держит фокус внутри окна,
+   Esc закрывает, страница под окном недоступна. Появление — прозрачность и легкий подъем */
+
+html.has-dialog {
+  overflow: hidden;
+}
+
+.lead-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 200ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.lead-dialog.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+/* Закрывается быстрее, чем открывается */
+.lead-dialog.is-closing {
+  transition-duration: 140ms;
+}
+
+.lead-dialog::backdrop {
+  background: rgba(6, 10, 18, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.lead-dialog.is-open::backdrop {
+  opacity: 1;
+}
+
+.lead-dialog__box {
+  position: relative;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(24px, 3.6vh, 34px) clamp(22px, 3vw, 32px);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.lead-dialog__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--field);
+  color: var(--muted);
+  transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-hover) var(--ease-out);
+}
+
+.lead-dialog__close:active {
+  transform: scale(0.92);
+  transition-duration: var(--dur-press);
+}
+
+.lead-form {
+  display: grid;
+  gap: 12px;
+}
+
+.lead-form[hidden],
+.lead-done[hidden] {
+  display: none;
+}
+
+.lead-form__title,
+.lead-done__title {
+  margin: 0;
+  padding-right: 44px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.lead-form__intro {
+  margin: -6px 0 2px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* «Приложим к заявке: Домашний комфорт · 450 000 сом» */
+.lead-form__attached {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.lead-form__attached[hidden] {
+  display: none;
+}
+
+.lead-form__attached svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.lead-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.field {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field[hidden] {
+  display: none;
+}
+
+.field label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+}
+
+.field label span {
+  color: var(--subtle);
+  font-weight: var(--fw-regular);
+}
+
+/* 16px в полях — иначе iPhone приближает страницу при вводе */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: border-color var(--dur-hover) ease, background-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
+}
+
+.field textarea {
+  min-height: 70px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+/* На компьютере списки на 15px — «Зарядка электромобиля» помещается в половину окна.
+   На телефоне остается 16px: меньше — и iPhone приближает страницу */
+@media (min-width: 721px) {
+  .field select {
+    padding-left: 14px;
+    padding-right: 36px;
+    font-size: 0.9375rem;
+  }
+
+  .field--select::after {
+    right: 16px;
+  }
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--subtle);
+}
+
+.field select {
+  padding-right: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Стрелка у списка — рамкой, чтобы цвет менялся вместе с темой */
+.field--select::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 21px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Поле с ошибкой остается красным и в фокусе — пока его не исправили */
+.field [aria-invalid='true']:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.field__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* Ловушка для ботов — вне экрана */
+.lead-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.lead-form__error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.lead-form__error[hidden] {
+  display: none;
+}
+
+.lead-form__submit {
+  margin-top: 4px;
+}
+
+.lead-form__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.lead-form__small {
+  margin: -2px 0 0;
+  color: var(--subtle);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.lead-form__small a {
+  color: var(--accent);
+}
+
+/* Заявка принята */
+.lead-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 8px 0 2px;
+  text-align: center;
+}
+
+.lead-done__title {
+  padding: 0;
+  outline: none;
+}
+
+.lead-done__text {
+  max-width: 34ch;
+  margin: 0 0 10px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.lead-done__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Галочка рисуется одной линией — редкое событие, можно чуть порадовать */
+.lead-done__tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.lead-done.is-shown .lead-done__tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms var(--ease-out) 120ms;
+}
+
+/* Телефон: окно — лист снизу экрана */
+@media (max-width: 720px) {
+  .lead-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    margin: auto 0 0;
+    transform: translateY(32px);
+  }
+
+  .lead-dialog__box {
+    max-height: calc(100dvh - 16px);
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  .lead-form__title,
+  .lead-done__title {
+    font-size: 1.3125rem;
+  }
+
+  .lead-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
 /* ---------- 18. Движение: появление, наведение, нажатие ---------- */
 
 /* Правила движения на сайте:
@@ -2945,6 +3309,17 @@ html .reveal.is-visible {
   .package--popular .btn--wa:hover {
     background: var(--accent-fill-hover);
     box-shadow: var(--lift-shadow-accent);
+  }
+
+  .lead-dialog__close:hover {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  .field input:hover:not(:focus),
+  .field select:hover:not(:focus),
+  .field textarea:hover:not(:focus) {
+    border-color: var(--line-strong);
   }
 
   .btn--light:hover,
@@ -3138,6 +3513,17 @@ html .reveal.is-visible {
     transition: opacity 300ms ease;
   }
 
+  /* Окно заявки только проявляется, без подъема; галочка сразу нарисована */
+  .lead-dialog,
+  .lead-dialog.is-open {
+    transform: none;
+  }
+
+  .lead-done .lead-done__tick {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
   .btn:not(:active):hover,
   .filter:not(:active):hover,
   .option:not(:active) .option__box:hover,
@@ -3208,7 +3594,7 @@ html .reveal.is-visible {
   }
 
   .package__media {
-    height: clamp(76px, 11.5vh, 150px);
+    height: clamp(72px, 11vh, 150px);
   }
 
   /* «165 000 сомдон баштап» (KY) помещается в одну строку */
@@ -3848,7 +4234,13 @@ html .reveal.is-visible {
   .steps__photo,
   .wind__media,
   .ev__media,
-  .ev__stat {
+  .ev__stat,
+  .lead-dialog__box,
+  .lead-form__attached,
+  .lead-form__error,
+  .field input,
+  .field select,
+  .field textarea {
     corner-shape: squircle;
   }
 

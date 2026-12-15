@@ -1,0 +1,450 @@
+/* =========================================================
+   ПАНЕЛЬ АДМИНИСТРАТОРА (admin/index.html)
+   Цвета, шрифт, кнопки и поля берутся из css/style.css — здесь только раскладка панели
+   ========================================================= */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* --- Шапка --- */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  backdrop-filter: saturate(1.4) blur(16px);
+}
+
+.admin-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+}
+
+.admin-header__label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+}
+
+.admin-header__logout {
+  margin-left: auto;
+}
+
+.admin {
+  padding-top: clamp(24px, 5vh, 48px);
+  padding-bottom: 64px;
+}
+
+/* --- Вход --- */
+.admin-login {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: 6vh auto 0;
+  padding: clamp(28px, 4vh, 40px);
+  text-align: center;
+}
+
+.admin-login[hidden],
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-login h1 {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+}
+
+.admin-login__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.admin-login__text {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.admin-login__form {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+}
+
+.admin-login__error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.admin-login__error[hidden] {
+  display: none;
+}
+
+/* --- Верх панели --- */
+.admin-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-top h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.admin-top__updated {
+  margin: 6px 0 0;
+  color: var(--subtle);
+  font-size: 0.875rem;
+}
+
+.admin-top__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- Фильтры по статусу --- */
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-hover) var(--ease-out);
+}
+
+.admin-filter b {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--field);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.admin-filter[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.admin-filter[aria-pressed='true'] b {
+  background: rgba(127, 127, 127, 0.28);
+  color: inherit;
+}
+
+.admin-filter:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+}
+
+.admin-search {
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+/* --- Список заявок --- */
+.admin-list {
+  display: grid;
+  gap: 12px;
+}
+
+.lead-card {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(200px, 1.2fr) minmax(220px, 1.6fr) 170px;
+  gap: 8px 24px;
+  align-items: start;
+  padding: 20px 24px;
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+/* Только что пришедшая заявка коротко подсвечивается */
+.lead-card.is-fresh {
+  animation: lead-fresh 2.4s var(--ease-out);
+}
+
+@keyframes lead-fresh {
+  from {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  to {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
+.lead-card__meta {
+  display: grid;
+  gap: 2px;
+}
+
+.lead-card__id {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+}
+
+.lead-card__date,
+.lead-card__source {
+  color: var(--subtle);
+  font-size: 0.8125rem;
+}
+
+.lead-card__client {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lead-card__name {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+
+.lead-card__phone {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.lead-card__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.lead-card__contacts .btn {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+
+.lead-card__body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.lead-card__interest {
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+}
+
+.lead-card__note {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.lead-card__details summary {
+  color: var(--accent);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.lead-card__details pre {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lead-card__side {
+  display: grid;
+  gap: 8px;
+}
+
+.lead-card__status select {
+  min-height: 40px;
+  padding: 8px 36px 8px 14px;
+  font-size: 0.9375rem;
+}
+
+.lead-card__status.field--select::after {
+  bottom: 17px;
+}
+
+/* Цветная точка статуса */
+.lead-card[data-status='new'] .lead-card__status select {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.lead-card[data-status='work'] .lead-card__status select {
+  box-shadow: inset 4px 0 0 var(--amber);
+}
+
+.lead-card[data-status='done'] .lead-card__status select {
+  box-shadow: inset 4px 0 0 var(--subtle);
+}
+
+.lead-card[data-status='spam'] {
+  opacity: 0.6;
+}
+
+.lead-card[data-status='spam'] .lead-card__status select {
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+.lead-card__delete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lead-card__delete .link-button {
+  color: var(--subtle);
+  font-size: 0.8125rem;
+}
+
+.lead-card__delete .link-button.is-danger {
+  color: var(--danger);
+}
+
+.admin-empty {
+  margin: 0;
+  padding: 48px 24px;
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.admin-empty[hidden] {
+  display: none;
+}
+
+/* --- Сообщение внизу экрана --- */
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  max-width: min(480px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--dark-ink);
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+  animation: admin-toast-in 220ms var(--ease-out);
+}
+
+.admin-toast[hidden] {
+  display: none;
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-filter:hover:not([aria-pressed='true']) {
+    border-color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-card.is-fresh,
+  .admin-toast {
+    animation: none;
+  }
+}
+
+/* --- Планшет и телефон: заявка — карточка в столбик --- */
+@media (max-width: 1023px) {
+  .lead-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lead-card__body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .lead-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .admin-top__actions,
+  .admin-top__actions .btn {
+    width: 100%;
+  }
+
+  .admin-top__actions .btn {
+    flex: 1;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .lead-card,
+  .admin-empty,
+  .admin-login__error,
+  .lead-card__details pre {
+    corner-shape: squircle;
+  }
+}
