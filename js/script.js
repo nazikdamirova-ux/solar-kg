@@ -14,6 +14,8 @@
    10. Шапка при прокрутке
    11. Плавное появление блоков
    12. Плавная прокрутка колесом мыши
+
+   Форма заявки (окно, отправка на сервер) — отдельный файл js/lead.js
    ========================================================= */
 
 /* ---------- 1. Помощники ---------- */
@@ -49,8 +51,17 @@ function whatsappLink(text) {
 /* ---------- 2. Кнопки WhatsApp и телефон ---------- */
 
 // У каждой кнопки WhatsApp в HTML есть data-wa="текст сообщения"
-document.querySelectorAll('[data-wa]').forEach((link) => {
+document.querySelectorAll('a[data-wa]').forEach((link) => {
   link.href = whatsappLink(link.dataset.wa);
+});
+
+// Кнопки заявки (data-lead) открывают форму из js/lead.js. Если форма не загрузилась
+// (например, страницу открыли двойным щелчком по файлу, без сервера), кнопка ведет в WhatsApp
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-lead]');
+  if (!trigger || window.KUN_LEAD_FORM) return;
+  const winter = trigger.dataset.waWinter && document.getElementById('packages')?.dataset.mode === 'winter';
+  window.open(whatsappLink(winter ? trigger.dataset.waWinter : trigger.dataset.wa || ''), '_blank', 'noopener');
 });
 
 // Ссылки с классом js-phone получают номер телефона из data.js
@@ -387,21 +398,25 @@ function setupQuiz() {
     const price = fillById('result-price', { price: formatNumber(r.price) });
     fillById('result-monthly', { monthly: formatNumber(monthlyPayment(r.price)), months: CREDIT_MONTHS });
 
-    // Сообщение в WhatsApp: вопросы и ответы, как на странице
+    // Расчет для заявки и для WhatsApp: вопросы и ответы, как на странице
     const question = (i) => steps[i].querySelector('.quiz__title').textContent.trim();
-    const waButton = document.getElementById('result-wa');
-    const message = [
-      waButton.dataset.intro,
+    const answers = [
       question(0) + ' — ' + optionName(placeInput),
       question(1) + ' — ' + applianceInputs.map(optionName).join(', '),
       question(2) + ' — ' + optionName(backupInput),
       title.textContent + ': ' + price.textContent,
     ];
-    waButton.href = whatsappLink(message.join('\n'));
+    // Кнопка «Получить точную смету» открывает форму заявки (js/lead.js) — расчет уйдет в базу вместе с заявкой
+    const leadButton = document.getElementById('result-lead');
+    const waText = [leadButton.dataset.intro].concat(answers).join('\n');
+    leadButton.dataset.leadPackage = r.packageId;
+    leadButton.dataset.leadSummary = packageName + ' · ' + price.textContent;
+    leadButton.dataset.leadDetails = answers.join('\n');
+    leadButton.dataset.wa = waText;
 
     // Нижняя кнопка WhatsApp на телефоне тоже отправляет этот расчет
     const mobileWa = document.querySelector('.mobile-bar .btn--wa');
-    if (mobileWa) mobileWa.href = waButton.href;
+    if (mobileWa) mobileWa.href = whatsappLink(waText);
 
     document.getElementById('result-package-link').href = '#pkg-' + r.packageId;
 
@@ -445,7 +460,7 @@ function setupQuiz() {
   const needEl = document.getElementById('sim-need');
   const priceEl = document.getElementById('sim-price');
   const rentEl = document.getElementById('sim-rent');
-  const waEl = document.getElementById('sim-wa');
+  const leadEl = document.getElementById('sim-lead'); // «Получить расчет» — форма заявки (js/lead.js)
 
   // parts — отрезки [начало, длина] в кВт. Отрезок занимает всю дорожку,
   // а видимую часть вырезает clip-path: так полоска меняется плавно (css/style.css, .meter__fill)
@@ -519,7 +534,14 @@ function setupQuiz() {
       rentEl.textContent = fillTemplate(d.rent, { rent: formatNumber(rent) });
       rentEl.hidden = false;
     }
-    waEl.href = whatsappLink(fillTemplate(d.wa, { load: num(load), limit: limit }));
+    // Что отметил человек — уходит в заявку, чтобы инженер видел расчет
+    const nowText = rowNow.querySelector('.meter__text span').textContent;
+    leadEl.dataset.wa = fillTemplate(d.wa, { load: num(load), limit: limit });
+    leadEl.dataset.leadPackage = pack ? pack.key : '';
+    leadEl.dataset.leadSummary = pack ? needEl.textContent + ' ' + priceEl.textContent : '';
+    leadEl.dataset.leadDetails = [nowText, needEl.textContent, priceEl.textContent, rentEl.hidden ? '' : rentEl.textContent]
+      .filter(Boolean)
+      .join('\n');
     if (window.lucide) lucide.createIcons();
   }
 
@@ -739,7 +761,8 @@ if ('IntersectionObserver' in window) {
 
   window.addEventListener('wheel', (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // масштаб, прокрутка вбок
-    if (!finePointer.matches || reduceMotion.matches || document.body.classList.contains('menu-open')) {
+    // Открыто меню или окно заявки — страницу под ними не крутим
+    if (!finePointer.matches || reduceMotion.matches || document.body.classList.contains('menu-open') || html.classList.contains('has-dialog')) {
       stop();
       return;
     }
