@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Күн станцияларын толук орнотуу Бишкекте — Kün Solar</title>
+  <meta name="description" content="Бишкекте жана Чүй облусунда аккумуляторлуу күн станцияларын толук орнотуп беребиз. 3 кВт лимитте жана жарык өчкөндө да жарык, көмүрсүз жылытуу. 2 мүнөттө чалуусуз эсептөө.">
+
+  <!-- Превью ссылки в WhatsApp и соцсетях.
+       После публикации впишите полный адрес картинки, например https://ваш-сайт.kg/img/og-ky.png -->
+  <meta property="og:title" content="Күн станцияларын толук орнотуу Бишкекте — Kün Solar">
+  <meta property="og:description" content="Өчпөгөн жарык жана көмүрсүз жылуулук. Жаңы: кышка аккумулятор — станция сатып албай эле.">
+  <meta property="og:image" content="../img/og-ky.png">
+
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ru" href="../index.html">
+  <link rel="alternate" hreflang="ky" href="index.html">
+  <link rel="alternate" hreflang="en" href="../en/index.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+
+  <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">
+        <img src="../img/logo.svg" alt="" width="36" height="36">
+        <span>Kün Solar</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#limit">3 кВт лимит</a>
+        <a href="#winter">Кышка</a>
+        <a href="#calc">Эсептөө</a>
+        <a href="#packages">Пакеттер</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="#faq">Суроолор</a>
+        <!-- Эти две ссылки видно только в мобильном меню -->
+        <a class="btn btn--wa nav__mobile" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясын тандагым келет.">
+          <img src="../img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp’ка жазуу
+        </a>
+        <a class="nav__mobile nav__phone js-phone" href="#">Телефон</a>
+        <button class="theme-toggle nav__theme" type="button"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i> Түсүн алмаштыруу</button>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Тил">
+          <a href="../index.html" lang="ru" hreflang="ru" title="Русский">RU</a>
+          <span class="lang__current" title="Кыргызча">KY</span>
+          <a href="../en/index.html" lang="en" hreflang="en" title="English">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Түсүн алмаштыруу" title="Түсүн алмаштыруу"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i></button>
+        <a class="btn btn--wa btn--small header__wa" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясын тандагым келет.">
+          <img src="../img/whatsapp.svg" alt="" width="18" height="18"> WhatsApp
+        </a>
+        <button class="menu-button" type="button" aria-label="Меню" aria-expanded="false">
+          <i data-lucide="menu" class="menu-button__open"></i>
+          <i data-lucide="x" class="menu-button__close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <a class="pill pill--new" href="#winter"><span class="pill__tag">Жаңы</span> Кышка аккумулятор — станция сатып албай <i data-lucide="arrow-right"></i></a>
+
+          <h1><span class="hero__accent">Кечинде жарык</span> жана&nbsp;көмүрсүз жылуулук</h1>
+
+          <p class="hero__subtitle">
+            Бишкекте жана Чүй облусунда аккумуляторлуу күн станцияларын толук орнотуп беребиз. 3&nbsp;кВт лимитте эсептегич үйдү өчүрбөйт, жарык өчкөндө үй муздабайт.
+          </p>
+
+          <div class="hero__buttons">
+            <a class="btn btn--sun btn--big" href="#calc">
+              <i data-lucide="calculator"></i> 2 мүнөттө эсептөө
+            </a>
+            <a class="btn btn--ghost btn--big" href="#packages">Пакеттерди көрүү</a>
+          </div>
+
+          <ul class="hero__perks">
+            <li><i data-lucide="check"></i> Инженер акысыз келет</li>
+            <li><i data-lucide="check"></i> Баасы келишимде</li>
+            <li><i data-lucide="check"></i> Насыяга алса болот</li>
+          </ul>
+        </div>
+
+        <div class="hero__image">
+          <!-- Фото с Unsplash (автор — в README). Свое фото: положите в img/ и замените src -->
+          <img src="../img/hero.webp" alt="Чатырларында күн панелдери бар үйлөр, ачык күн" width="1100" height="880" fetchpriority="high">
+          <p class="hero__badge hero__badge--top">
+            <i data-lucide="battery-charging"></i> Тармак өчтү — үй 0,01 секундада аккумуляторго өттү
+          </p>
+          <p class="hero__badge hero__badge--bottom">
+            <i data-lucide="leaf"></i> Көмүрсүз жана күйөсүз жылытуу
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="stats">
+          <li><b>0,01 сек</b><span>аккумуляторго өтүү</span></li>
+          <li><b>1–3 күн</b><span>орнотуу жана иштетүү</span></li>
+          <li><b>25+ жыл</b><span>панелдер кызмат кылат</span></li>
+          <li><b data-package="antiblackout" data-template="{price}">165 000</b><span>сомдон баштап, баары кошулган</span></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============ 2. ПРОБЛЕМА И СИМУЛЯТОР ЛИМИТА ============ -->
+    <!-- Логика — в js/script.js (раздел 9). Тексты сообщений лежат в data-атрибутах секции -->
+    <section class="section limit" id="limit"
+      data-kw="кВт"
+      data-tripped="Эсептегич бүт үйдү өчүрөт: {over} кВтка ашты" data-within="Лимиттин чегинде: {load} кВт"
+      data-solar="Тармактан {grid} кВт, аккумулятордон {batt} кВт. Жарык өчпөйт." data-solarok="Тармактан {grid} кВт. Аккумулятор камдыкта."
+      data-need="Кечки эң жүктөмдүү убакытта (4 саат) аккумулятордон болжол менен {kwh} кВт·саат кетет. «{name}»{extra} туура келет." data-extra=" + кошумча аккумулятор {kwh} кВт·саат"
+      data-none="Мындай жүк типтүү пакеттерден чоң — жеке эсептеп беребиз." data-noexcess="Лимит ашкан жок. Станция жарык өчкөндө да жарык берет."
+      data-price="{price} сомдон" data-rent="же кышка сатып албай — айына {rent}&nbsp;сом"
+      data-wa="Саламатсызбы! Кечки жүгүм {load} кВт, лимит {limit} кВт. Лимитке батким келет: станция же кышка аккумулятор.">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">2026-жылдын кышы</p>
+          <h2>Үч көйгөй — бир станция</h2>
+          <p class="lead">Станция — үй менен эсептегичтин ортосундагы буфер: үй тармактан лимиттен ашык албайт, ашканын аккумулятор жабат.</p>
+        </div>
+
+        <div class="pains">
+          <article class="pain" id="limit-peak">
+            <span class="pain__icon"><i data-lucide="zap-off"></i></span>
+            <h3>Эң жүктөмдүү саатта 3 кВт лимит</h3>
+            <p>7:00–9:00 жана 18:00–22:00 аралыгында лимит ашса, эсептегич үйдү өчүрөт. <a class="src" href="https://24.kg/article/v-kyrgyzstane-ogranichat-potreblenie-elektrichestva-v-chasy-pik-do-3-kilovatt" target="_blank" rel="noopener">24.kg</a></p>
+            <p class="pain__fix"><i data-lucide="arrow-right"></i> Ашыкча жүктү аккумулятор көтөрөт</p>
+          </article>
+          <article class="pain" id="pain-coal">
+            <span class="pain__icon"><i data-lucide="flame"></i></span>
+            <h3>Көмүр менен жылытуу — убара</h3>
+            <p>Көмүрдү сатып алып, сактап, мешке салып туруу керек, ал эми күл менен ыш короодо жана үйдө калат.</p>
+            <p class="pain__fix"><i data-lucide="arrow-right"></i> Меш ордуна электр жылытуу</p>
+          </article>
+          <article class="pain" id="pain-price">
+            <span class="pain__icon"><i data-lucide="trending-up"></i></span>
+            <h3>Жарык менен көмүр кымбаттап жатат</h3>
+            <p>2026-жылдын 1-майынан 1 кВт·саат — 1,64 сом (мурда 1,37), көмүр — тоннасы 7 000 сомдон. <a class="src" href="https://kaktus.media/doc/543901_s_1_maia_povysilis_tarify_na_svet._komy_i_skolko_nado_platit.html" target="_blank" rel="noopener">Kaktus.media</a> <a class="src" href="https://economist.kg/enierghietika/2026/11/08/ugol-predelnye-ceny-kyrgyzstan-2026/" target="_blank" rel="noopener">Economist.kg</a></p>
+            <p class="pain__fix"><i data-lucide="arrow-right"></i> Чатырдагы энергия кымбаттабайт</p>
+          </article>
+        </div>
+
+        <div class="sim card">
+          <div class="sim__top">
+            <div>
+              <h3>Кечиңизди текшериңиз</h3>
+              <p class="sim__sub">18:00–22:00 аралыгында эмне күйүк экенин белгилеңиз</p>
+            </div>
+            <fieldset class="sim__limits">
+              <legend>Сиздин лимит</legend>
+              <label><input type="radio" name="limit" value="3" checked> 3 кВт — жеке үй же батир</label>
+              <label><input type="radio" name="limit" value="5"> 5 кВт — электр жылытуулуу көп батирлүү үй</label>
+            </fieldset>
+          </div>
+
+          <div class="appls">
+            <label class="appl appl--base">
+              <input type="checkbox" data-kw="0.6" checked disabled>
+              <span class="appl__name">Муздаткыч, жарык, ТВ, интернет</span><span class="appl__kw">0,6 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="2" checked>
+              <span class="appl__name">Чайнек</span><span class="appl__kw">2 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="2" checked>
+              <span class="appl__name">Жылыткыч</span><span class="appl__kw">2 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="2.5">
+              <span class="appl__name">Электр плита</span><span class="appl__kw">2,5 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="2">
+              <span class="appl__name">Кир жуугуч машина</span><span class="appl__kw">2 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="2">
+              <span class="appl__name">Бойлер</span><span class="appl__kw">2 кВт</span>
+            </label>
+            <label class="appl">
+              <input type="checkbox" data-kw="1.2">
+              <span class="appl__name">Жылытуучу кондиционер</span><span class="appl__kw">1,2 кВт</span>
+            </label>
+          </div>
+
+          <div class="meter" aria-live="polite">
+            <div class="meter__row" id="row-now">
+              <p class="meter__label">Азыр</p>
+              <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--over"></span><span class="meter__limit"></span></div>
+              <p class="meter__text"><i data-lucide="zap-off"></i><span></span></p>
+            </div>
+            <div class="meter__row" id="row-solar">
+              <p class="meter__label">Станция менен</p>
+              <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--batt"></span><span class="meter__limit"></span></div>
+              <p class="meter__text"><i data-lucide="battery-charging"></i><span></span></p>
+            </div>
+          </div>
+
+          <div class="sim__result">
+            <p class="sim__need" id="sim-need"></p>
+            <div class="sim__buy">
+              <div class="sim__prices">
+                <p class="sim__price" id="sim-price"></p>
+                <a class="sim__rent" id="sim-rent" href="#winter" hidden></a>
+              </div>
+              <a class="btn btn--wa" id="sim-wa" href="#" target="_blank" rel="noopener"><img src="../img/whatsapp.svg" alt="" width="20" height="20"> Эсеп алуу</a>
+            </div>
+          </div>
+          <p class="sim__note">Приборлордун типтүү кубаты боюнча баа. Так эсеп — инженер келгенден кийин.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 2а. НОВОЕ: АККУМУЛЯТОР НА ЗИМУ ============ -->
+    <!-- Аренда инвертора и аккумулятора без панелей на время лимитов. Цены аренды — в js/data.js (WINTER_RENT) -->
+    <section class="section section--tint" id="winter">
+      <div class="container winter">
+        <div class="winter__text">
+          <p class="eyebrow">Жаңы</p>
+          <h2>Кышка аккумулятор — станция сатып албай</h2>
+          <p class="lead">Аккумуляторду лимит убагына гана коёбуз. Панелдер керек эмес: лимит жок кезде ал тармактан заряддалат, ал эми эң жүктөмдүү саатта үйгө энергия берет.</p>
+
+          <ol class="winter__steps">
+            <li><b>1 күндө коёбуз</b><span>Инвертор жана аккумулятор — электр щиттин жанында. Панелсиз жана чатырда иш жок.</span></li>
+            <li><b>Кышында гана төлөйсүз</b><span data-winter-package="antiblackout" data-template="Айына {rent} сомдон, лимит иштеп турганда.">Ай сайын, лимит иштеп турганда.</span></li>
+            <li><b>Жазында — өзүңүз тандайсыз</b><span>Жабдууну алып кетебиз — же аны калтырып, панелдерди кошосуз. Төлөнгөн ижара станциянын баасына эсептелет.</span></li>
+          </ol>
+
+          <div class="winter__buttons">
+            <a class="btn btn--sun btn--big" href="#packages" data-show-mode="winter"><i data-lucide="battery-charging"></i> Кышкы баалар</a>
+            <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Кышка аккумулятор алгым келет.">
+              <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Кышка алуу
+            </a>
+          </div>
+        </div>
+
+        <!-- Схема суток: когда аккумулятор заряжается и когда отдает энергию -->
+        <div class="day card">
+          <p class="day__title">Аккумулятор менен бир сутка</p>
+          <div class="day__bar" aria-hidden="true">
+            <span class="day__seg day__seg--charge" style="flex-grow:7"><i data-lucide="battery-charging"></i></span>
+            <span class="day__seg day__seg--peak" style="flex-grow:2"><i data-lucide="zap"></i></span>
+            <span class="day__seg day__seg--charge" style="flex-grow:9"><i data-lucide="battery-charging"></i></span>
+            <span class="day__seg day__seg--peak" style="flex-grow:4"><i data-lucide="zap"></i></span>
+            <span class="day__seg day__seg--charge" style="flex-grow:2"></span>
+          </div>
+          <div class="day__hours" aria-hidden="true">
+            <span style="left:0%">0</span><span style="left:29.17%">7</span><span style="left:37.5%">9</span><span style="left:75%">18</span><span style="left:91.67%">22</span><span style="left:100%">24</span>
+          </div>
+          <ul class="day__legend">
+            <li><span class="day__dot day__dot--charge"></span> Лимит жок — аккумулятор тармактан заряддалат</li>
+            <li><span class="day__dot day__dot--peak"></span> Эң жүктөмдүү саат 7–9 жана 18–22 — тармактан 3 кВттан ашпайт, калганын аккумулятор берет</li>
+          </ul>
+
+          <div class="day__example">
+            <p class="day__case">19:00 · чайнек + жылыткыч + жарык = 4,6 кВт</p>
+            <p class="day__row day__row--bad"><i data-lucide="zap-off"></i> Аккумулятор жок болсо — эсептегич үйдү өчүрөт</p>
+            <p class="day__row day__row--good"><i data-lucide="battery-charging"></i> Аккумулятор менен — 3 кВт тармактан, 1,6 кВт аккумулятордон</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 3. КВИЗ «ПОДБОР ПО ТЕХНИКЕ» ============ -->
+    <!-- Логика — в js/script.js (раздел 7), мощность техники — в js/data.js -->
+    <section class="section section--gray" id="calc">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="eyebrow">2 мүнөттө эсептөө</p>
+          <h2>Станцияны техникаңызга жараша тандайбыз</h2>
+          <p class="lead">Үч суроо — киловаттсыз жана чалуусуз.</p>
+        </div>
+
+        <div class="quiz card">
+          <div class="quiz__questions">
+            <div class="quiz__top">
+              <p class="quiz__step-label">Кадам <span class="quiz__step-number">1</span> / 3</p>
+              <div class="quiz__progress"><span class="quiz__progress-bar"></span></div>
+            </div>
+
+            <!-- Шаг 1 -->
+            <div class="quiz__step">
+              <h3 class="quiz__title">Кайда орнотобуз?</h3>
+              <div class="options options--two">
+                <label class="option">
+                  <input type="radio" name="place" value="house">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="house"></i></span>
+                    <span><span class="option__name">Жеке үй</span> <small>Шаар, шаар чети, конуш</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="place" value="apartment">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="building-2"></i></span>
+                    <span><span class="option__name">Батир</span> <small>Жарык өчкөн учурга резерв</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="place" value="dacha">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="tent-tree"></i></span>
+                    <span><span class="option__name">Дача же эс алуу жайы</span> <small>Ысык-Көл, капчыгайлар, шаар сырты</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="place" value="farm">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="tractor"></i></span>
+                    <span><span class="option__name">Ферма, кашар, жайлоо</span> <small>Тармак жок же начар</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="place" value="business">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="store"></i></span>
+                    <span><span class="option__name">Бизнес</span> <small>Дүкөн, кафе, устакана</small></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Шаг 2. data-places — для каких мест показывать вариант (если нет — для всех) -->
+            <div class="quiz__step" hidden>
+              <h3 class="quiz__title">Эмне иштеши керек?</h3>
+              <p class="quiz__hint">Жарык өчкөндө да керектүүнүн баарын белгилеңиз</p>
+              <div class="options options--three">
+                <label class="option option--small">
+                  <input type="checkbox" name="appliances" value="light">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="lightbulb"></i></span><span class="option__name">Үйдөгү жарык</span></span>
+                </label>
+                <label class="option option--small">
+                  <input type="checkbox" name="appliances" value="internet">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="wifi"></i></span><span class="option__name">Интернет жана Wi-Fi</span></span>
+                </label>
+                <label class="option option--small">
+                  <input type="checkbox" name="appliances" value="fridge">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="refrigerator"></i></span><span class="option__name">Муздаткыч</span></span>
+                </label>
+                <label class="option option--small">
+                  <input type="checkbox" name="appliances" value="boiler">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="flame"></i></span><span class="option__name">Жылытуу казаны</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha farm">
+                  <input type="checkbox" name="appliances" value="tv">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="tv"></i></span><span class="option__name">Телевизор</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha business">
+                  <input type="checkbox" name="appliances" value="computer">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="monitor"></i></span><span class="option__name">Компьютер, касса</span></span>
+                </label>
+                <label class="option option--small" data-places="house dacha farm business">
+                  <input type="checkbox" name="appliances" value="security">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="cctv"></i></span><span class="option__name">Видеокөзөмөл, дарбаза</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha">
+                  <input type="checkbox" name="appliances" value="washer">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="washing-machine"></i></span><span class="option__name">Кир жуугуч машина</span></span>
+                </label>
+                <label class="option option--small" data-places="house dacha farm business">
+                  <input type="checkbox" name="appliances" value="pump">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="droplets"></i></span><span class="option__name">Скважина насосу</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha business">
+                  <input type="checkbox" name="appliances" value="ac">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="air-vent"></i></span><span class="option__name">Кондиционер</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha business">
+                  <input type="checkbox" name="appliances" value="waterHeater">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="shower-head"></i></span><span class="option__name">Бойлер</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment dacha business">
+                  <input type="checkbox" name="appliances" value="stove">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="cooking-pot"></i></span><span class="option__name">Электр плита</span></span>
+                </label>
+                <label class="option option--small" data-places="house apartment business">
+                  <input type="checkbox" name="appliances" value="heating">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="heater"></i></span><span class="option__name">Электр жылытуу</span></span>
+                </label>
+                <label class="option option--small" data-places="house business">
+                  <input type="checkbox" name="appliances" value="ev">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="car-front"></i></span><span class="option__name">Электромобилди кубаттоо</span></span>
+                </label>
+                <label class="option option--small" data-places="house dacha farm">
+                  <input type="checkbox" name="appliances" value="irrigation">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="sprout"></i></span><span class="option__name">Сугат</span></span>
+                </label>
+                <label class="option option--small" data-places="house dacha farm business">
+                  <input type="checkbox" name="appliances" value="yardLight">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="lamp-wall-down"></i></span><span class="option__name">Короону жарыктандыруу</span></span>
+                </label>
+                <label class="option option--small" data-places="farm">
+                  <input type="checkbox" name="appliances" value="farm">
+                  <span class="option__box"><span class="option__icon"><i data-lucide="milk"></i></span><span class="option__name">Саан аппараты, инкубатор</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Шаг 3 -->
+            <div class="quiz__step" hidden>
+              <h3 class="quiz__title">Тармаксыз канча убакыт иштеши керек?</h3>
+              <div class="options options--two">
+                <label class="option">
+                  <input type="radio" name="backup" value="short">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="clock"></i></span>
+                    <span><span class="option__name">Бир-эки саат</span> <small>Кыска авариялар</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="backup" value="halfday">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="hourglass"></i></span>
+                    <span><span class="option__name">12 саатка чейин</span> <small>Кезектешип өчүрүүлөр, пландуу иштер</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="backup" value="day">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="calendar-clock"></i></span>
+                    <span><span class="option__name">Бир сутка жана андан көп</span> <small>Жарык узакка өчөт</small></span>
+                  </span>
+                </label>
+                <label class="option" data-places="house dacha farm business">
+                  <input type="radio" name="backup" value="offgrid">
+                  <span class="option__box">
+                    <span class="option__icon"><i data-lucide="mountain-snow"></i></span>
+                    <span><span class="option__name">Тармак такыр жок</span> <small>Толук автономия</small></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <p class="quiz__error" hidden>Жок дегенде бир вариантты тандаңыз</p>
+
+            <div class="quiz__buttons">
+              <button class="btn btn--light quiz__back" type="button" hidden>Артка</button>
+              <button class="btn btn--sun quiz__next" type="button">
+                <span class="quiz__next-text" data-next="Кийинки" data-last="Жыйынтыкты көрүү">Кийинки</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Результат. Тексты с {скобками} — шаблоны: скрипт подставляет туда цифры -->
+          <div class="quiz__result" hidden>
+            <p class="eyebrow">Сиздин жыйынтык</p>
+            <h3 class="result__title" id="result-title" data-template="Сизге «{name}» пакети туура келет">Сиздин пакет</h3>
+
+            <div class="result__grid">
+              <div>
+                <ul class="result__chips" id="result-chips"></ul>
+
+                <p class="result__line">
+                  <i data-lucide="battery-charging"></i>
+                  <span id="result-autonomy"
+                        data-template="Тармаксыз — аккумулятор менен болжол менен {hours} саат"
+                        data-long="Тармаксыз — эки суткадан ашык"
+                        data-offgrid="Толук автономия: күндүзү — күндөн, түнкүсүн — аккумулятордон"></span>
+                </p>
+                <p class="result__note" hidden>
+                  <i data-lucide="battery-full"></i>
+                  <span id="result-extra" data-template="Аккумулятор коштук: +{kwh} кВт·саат"></span>
+                </p>
+                <p class="result__note" hidden>
+                  <i data-lucide="sun"></i>
+                  <span id="result-grid" data-template="Күндөн жана тармактан гана иштейт: {items}. Заряд эң керектүүсүнө калат."></span>
+                </p>
+
+                <ul class="result__inside">
+                  <li id="result-inverter" data-template="Гибриддик инвертор {inverter} кВт"></li>
+                  <li id="result-battery" data-template="LiFePO4 аккумулятору {battery} кВт·саат"></li>
+                  <li id="result-panels" data-template="Панелдер: {panels} даана ({kw} кВт)"></li>
+                </ul>
+              </div>
+
+              <div class="result__offer">
+                <p class="result__label">Баары кошулган болжолдуу баа</p>
+                <p class="result__price" id="result-price" data-template="{price} сом"></p>
+                <p class="result__monthly" id="result-monthly" data-template="же {months} айлык насыяга айына {monthly} сом"></p>
+                <a class="btn btn--wa btn--big btn--wide" id="result-wa" href="#" target="_blank" rel="noopener"
+                   data-intro="Саламатсызбы! Сайттан станцияны эсептедим, так смета керек.">
+                  <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Сметаны WhatsApp аркылуу алуу
+                </a>
+                <p class="result__links">
+                  <a id="result-package-link" href="#packages">Пакетти көрүү</a>
+                  <button class="link-button" id="result-restart" type="button">Кайра баштоо</button>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 4. ПАКЕТЫ ============ -->
+    <!-- Цены и состав пакетов подставляются из js/data.js.
+         data-name — название пакета для результата квиза -->
+    <section class="section" id="packages" data-mode="buy">
+      <div class="container">
+        <div class="section__head packages__head">
+          <div>
+            <p class="eyebrow">Пакеттер</p>
+            <h2>Даяр станциялар — толук орнотуу менен</h2>
+            <p class="lead">Жабдуу, жеткирүү, орнотуу жана жөндөө — бир баада. Же панелсиз аккумуляторду кышка алыңыз.</p>
+          </div>
+          <!-- Переключатель «Купить / На зиму»: меняет цены в карточках (js/script.js, раздел 3) -->
+          <div class="mode" role="group" aria-label="Сатып алуу же кышка алуу">
+            <button type="button" data-mode="buy" aria-pressed="true"><i data-lucide="house"></i> Сатып алуу</button>
+            <button type="button" data-mode="winter" aria-pressed="false"><i data-lucide="battery-charging"></i> Кышка</button>
+          </div>
+        </div>
+
+        <div class="packages">
+          <article class="package card" id="pkg-antiblackout" data-name="Анти-Блэкаут">
+            <div class="package__top">
+              <span class="icon-badge"><i data-lucide="zap-off"></i></span>
+              <span class="package__tier">Базалык резерв</span>
+            </div>
+            <h3>Анти-Блэкаут</h3>
+            <p class="package__for">Батир же чакан үй</p>
+            <ul class="package__list">
+              <li><i data-lucide="check"></i> Жылытуу казаны, жарык, интернет</li>
+              <li><i data-lucide="check"></i> Муздаткыч, телевизор</li>
+            </ul>
+            <div class="package__bottom">
+              <p class="package__price" data-package="antiblackout" data-template="{price} сомдон баштап" data-winter-template="айына {rent} сом"></p>
+              <p class="package__monthly" data-package="antiblackout" data-template="же айына {monthly} сом" data-winter-template="кышка, сатып албай"></p>
+              <p class="package__inside" data-package="antiblackout" data-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелдер {panels} даана" data-winter-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелсиз"></p>
+              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы, «Анти-Блэкаут» комплекти керек." data-wa-winter="Саламатсызбы, «Анти-Блэкаут» комплектин панелсиз кышка алгым келет.">
+                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Тандоо
+              </a>
+            </div>
+          </article>
+
+          <article class="package package--popular card" id="pkg-comfort" data-name="Үй ыңгайлуулугу">
+            <p class="package__badge">Көбүнчө ушуну тандашат</p>
+            <div class="package__top">
+              <span class="icon-badge"><i data-lucide="house"></i></span>
+              <span class="package__tier">Оптималдуу</span>
+            </div>
+            <h3>Үй ыңгайлуулугу</h3>
+            <p class="package__for">Жеке үй, конуш</p>
+            <ul class="package__list">
+              <li><i data-lucide="check"></i> Бардык үй техникасы</li>
+              <li><i data-lucide="check"></i> Скважина насосу</li>
+              <li><i data-lucide="check"></i> Күндүзү күндөн иштеген кондиционер</li>
+            </ul>
+            <div class="package__bottom">
+              <p class="package__price" data-package="comfort" data-template="{price} сомдон баштап" data-winter-template="айына {rent} сом"></p>
+              <p class="package__monthly" data-package="comfort" data-template="же айына {monthly} сом" data-winter-template="кышка, сатып албай"></p>
+              <p class="package__inside" data-package="comfort" data-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелдер {panels} даана" data-winter-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелсиз"></p>
+              <a class="btn btn--wa btn--wide" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы, «Үй ыңгайлуулугу» комплекти керек." data-wa-winter="Саламатсызбы, «Үй ыңгайлуулугу» комплектин панелсиз кышка алгым келет.">
+                <img src="../img/whatsapp.svg" alt="" width="20" height="20"> Тандоо
+              </a>
+            </div>
+          </article>
+
+          <article class="package card" id="pkg-clean" data-name="Таза үй">
+            <div class="package__top">
+              <span class="icon-badge"><i data-lucide="leaf"></i></span>
+              <span class="package__tier">Көмүрсүз</span>
+            </div>
+            <h3>Таза үй</h3>
+            <p class="package__for">150 м² жана андан чоң үй, көмүрдөн баш тартуу</p>
+            <ul class="package__list">
+              <li><i data-lucide="check"></i> Электр жылытууга жардам</li>
+              <li><i data-lucide="check"></i> Электромобилди кубаттоо</li>
+              <li><i data-lucide="check"></i> Күндөн максималдуу энергия</li>
+            </ul>
+            <div class="package__bottom">
+              <p class="package__price" data-package="clean" data-template="{price} сомдон баштап" data-winter-template="айына {rent} сом"></p>
+              <p class="package__monthly" data-package="clean" data-template="же айына {monthly} сом" data-winter-template="кышка, сатып албай"></p>
+              <p class="package__inside" data-package="clean" data-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелдер {panels} даана" data-winter-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелсиз"></p>
+              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы, «Таза үй» комплекти керек." data-wa-winter="Саламатсызбы, «Таза үй» комплектин панелсиз кышка алгым келет.">
+                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Тандоо
+              </a>
+            </div>
+          </article>
+
+          <article class="package package--buy-only card" id="pkg-farmer" data-name="Фермер / Фазенда">
+            <div class="package__top">
+              <span class="icon-badge"><i data-lucide="tractor"></i></span>
+              <span class="package__tier">Тармаксыз</span>
+            </div>
+            <h3>Фермер / Фазенда</h3>
+            <p class="package__for">Ферма, кашар, эс алуу жайы</p>
+            <ul class="package__list">
+              <li><i data-lucide="check"></i> Толук автономия</li>
+              <li><i data-lucide="check"></i> Насостор жана сугат</li>
+              <li><i data-lucide="check"></i> Аймакты жарыктандыруу</li>
+            </ul>
+            <div class="package__bottom">
+              <p class="package__price" data-package="farmer" data-template="{price} сомдон баштап" data-winter-template="Сатып алуу гана"></p>
+              <p class="package__monthly" data-package="farmer" data-template="же айына {monthly} сом" data-winter-template="тармак жок жерде панелдер керек"></p>
+              <p class="package__inside" data-package="farmer" data-template="Инвертор {inverter} кВт · аккумулятор {battery} кВт·саат · панелдер {panels} даана"></p>
+              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы, «Фермер / Фазенда» комплекти керек.">
+                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Тандоо
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Условия кредита подставляются из js/data.js -->
+        <p class="packages__hint"><span data-credit data-template="Насыя: {months} ай, жылдык {rate}%, төлөм болжолдуу."></span> Кайсынысы керек экенин билбей жатасызбы? <a href="#calc">2 мүнөттө эсептеңиз</a></p>
+      </div>
+    </section>
+
+
+    <!-- ============ 5. ТЕПЛО БЕЗ УГЛЯ ============ -->
+    <section class="section section--gray" id="coal">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Көмүрсүз</p>
+          <h2>Көмүрсүз жана мешсиз жылуулук</h2>
+          <p class="lead">Электр жылытууга өтүүгө лимит тоскоол болот: жылыткыч 3&nbsp;кВттын дээрлик баарын жейт. Аккумуляторлуу станция бул чектөөнү алып салат.</p>
+        </div>
+
+        <ul class="smog__points">
+          <li>
+            <i data-lucide="flame"></i>
+            <div><h3>Көмүр</h3><p>Ар сезон сайын кымбаттайт. Мешти жагып туруу керек, ал эми күл менен кир — короодо.</p></div>
+          </li>
+          <li>
+            <i data-lucide="zap-off"></i>
+            <div><h3>Розеткадан жылытуу</h3><p>2–3 кВт жылыткыч — дээрлик бүт лимит. Кечинде үй өчүп калат.</p></div>
+          </li>
+          <li class="smog__solution">
+            <i data-lucide="sun"></i>
+            <div><h3>Чечим</h3><p>Жылуулук насосу же электр казан + лимитти кармаган аккумулятор.</p></div>
+          </li>
+        </ul>
+
+        <div class="smog__buttons">
+          <a class="btn btn--sun btn--big" href="#calc"><i data-lucide="calculator"></i> Көмүрдөн өтүүнү эсептөө</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 6. ВЕТРОГЕНЕРАТОР ============ -->
+    <section class="section" id="wind">
+      <div class="container wind">
+        <div class="section__head">
+          <p class="eyebrow">Кошумча</p>
+          <h2>Шамал генератору: күн станциясынын жардамчысы</h2>
+          <p class="lead">Кышында панелдер начар иштегенде боштукту жабат. Ар бир участокко туура келе бербейт — муну инженер текшерет.</p>
+          <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Шамал генераторун күн станциясы менен кошо участогума койсо болобу билгим келет.">
+            <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Участогум туура келеби?
+          </a>
+        </div>
+
+        <div class="wind__body">
+          <ul class="wind__pros">
+            <li><i data-lucide="thermometer-snowflake"></i><div><h3>Тыгыз аба</h3><p>Кышында ошол эле шамалда кубат 15–20% чейин көп.</p></div></li>
+            <li><i data-lucide="wind"></i><div><h3>Туруктуу шамалдар</h3><p>Кышкы циклондор туруктуу шамал берет.</p></div></li>
+            <li><i data-lucide="sun-snow"></i><div><h3>Күндүн боштугун жабат</h3><p>Кыска күндө жана кар жааганда да иштейт.</p></div></li>
+          </ul>
+
+          <details class="wind__cons">
+            <summary>Кемчиликтер жана аларды кантип чечебиз <i data-lucide="chevron-down"></i></summary>
+            <dl>
+              <div><dt>Канаттардагы муз</dt><dd>Канаттарды жылытуу, каптама, авто өчүрүү</dd></div>
+              <div><dt>Сенсорлор тоңот</dt><dd>Кышка чейин жана мезгил ичинде текшерүү</dd></div>
+              <div><dt>Штиль</dt><dd>Үйдү панелдер жана аккумулятор камсыздайт</dd></div>
+              <div><dt>25 м/с ашкан шамал</dt><dd>Стандарттуу токтоо, жабдуу бузулбайт</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 7. КАТАЛОГ (переход на отдельную страницу) ============ -->
+    <section class="section section--gray" id="catalog">
+      <div class="container teaser">
+        <div>
+          <p class="eyebrow">Каталог</p>
+          <h2>Комплектти өзүңүз жыйнаңыз</h2>
+          <p class="lead">Ар бир товардын мүнөздөмөсү гана эмес, сизге эмне берери да жазылган.</p>
+          <a class="btn btn--light" href="catalog.html">Каталогду ачуу <i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="teaser__list">
+          <a class="teaser__item card" href="catalog.html">
+            <span class="icon-badge"><i data-lucide="solar-panel"></i></span>
+            <b>Күн панелдери</b>
+            <span>Кышында да иштейт</span>
+          </a>
+          <a class="teaser__item card" href="catalog.html">
+            <span class="icon-badge"><i data-lucide="cpu"></i></span>
+            <b>Инверторлор</b>
+            <span>Станциянын «мээси»</span>
+          </a>
+          <a class="teaser__item card" href="catalog.html">
+            <span class="icon-badge"><i data-lucide="battery-full"></i></span>
+            <b>Аккумуляторлор</b>
+            <span>Түнгө жарык</span>
+          </a>
+          <a class="teaser__item card" href="catalog.html">
+            <span class="icon-badge"><i data-lucide="thermometer-sun"></i></span>
+            <b>Жылуулук насостору</b>
+            <span>Көмүрсүз жылуулук</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ 8. КАК СТРОИТСЯ РАБОТА ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="eyebrow">Кантип иштейбиз</p>
+          <h2>Өтүнмөдөн жарыкка чейин — 4 кадам</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__number">1</span>
+            <h3>Өтүнмө</h3>
+            <p>Чатырдын сүрөтү жана техниканын тизмеси — WhatsApp’ка.</p>
+          </li>
+          <li>
+            <span class="steps__number">2</span>
+            <h3>Инженердин келиши <span class="steps__free">Акысыз</span></h3>
+            <p>Өлчөө, щит жана чатырды текшерүү.</p>
+          </li>
+          <li>
+            <span class="steps__number">3</span>
+            <h3>Келишим</h3>
+            <p>Сом менен бекитилген баа.</p>
+          </li>
+          <li>
+            <span class="steps__number">4</span>
+            <h3>1–3 күндө орнотуу</h3>
+            <p>Иштетүү жана телефондогу тиркеме.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============ 9. ВОПРОСЫ (FAQ) ============ -->
+    <!-- <details> открывается и закрывается сам, без JavaScript -->
+    <section class="section section--gray" id="faq">
+      <div class="container faq">
+        <div class="section__head">
+          <p class="eyebrow">Суроолор</p>
+          <h2>Көп берилүүчү суроолор</h2>
+          <p class="lead">Жооп таппадыңызбы? <a href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясы боюнча суроом бар.">WhatsApp’та сураңыз</a></p>
+        </div>
+
+        <div class="faq__list">
+          <details open>
+            <summary>Кышында булут болуп, кар жаайт — станция иштейби?</summary>
+            <p>Ооба. Панелдер ысыктан эмес, жарыктан иштейт: булуттуу күнү 20–30% берет, ал эми аяздуу ачык күнү — жайдагыдан да көп.</p>
+          </details>
+          <details>
+            <summary>Тармак таптакыр өчүп калса, жарык болобу?</summary>
+            <p>Болот. Гибриддик инвертор үйдү миллисекундада LiFePO4 аккумуляторуна которот — техника байкабай да калат.</p>
+          </details>
+          <details>
+            <summary>Кышка аккумулятор станциядан эмнеси менен айырмаланат?</summary>
+            <p>Кышка аккумулятор — бул панелсиз инвертор жана аккумулятор. Ал лимиттен жана жарык өчүүдөн сактайт, бирок өзү энергия өндүрбөйт. Андан баштап, панелдерди кийин кошсоңуз болот — төлөнгөн ижара станциянын баасына эсептелет.</p>
+          </details>
+          <details>
+            <summary>Бул КРда мыйзамдуубу?</summary>
+            <p>Ооба. «Северэлектро»/РЭСте техникалык шарттарды тариздөөгө жардам беребиз. Ашыкча энергияны сиздин дарек боюнча тармакка берсе болобу — инженер келгенде тактайбыз.</p>
+          </details>
+          <details>
+            <summary>Панелдер мөндүргө жана шамалга чыдайбы?</summary>
+            <p>3,2 мм айнек 25 мм чейинки мөндүргө чыдайт. Бекиткичтерди Ысык-Көлдүн жана Чүй өрөөнүнүн шамалына эсептейбиз.</p>
+          </details>
+          <details>
+            <summary>Баары кошулган баага эмне кирет?</summary>
+            <p>Жабдуу, жеткирүү, бекиткичтер, орнотуу, тиркемени жөндөө жана документтерге жардам. Баа келишимде, кошумча төлөмсүз.</p>
+          </details>
+          <details>
+            <summary>Кандай кепилдик берилет?</summary>
+            <p>Орнотууга — Kün Solar’дан 2 жыл. Панелдерге — буюмга 12 жыл жана кубаттуулукка 25 жыл, инвертор менен аккумуляторго — 5 жылдан. Бардык мөөнөттөр келишимде жазылат.</p>
+          </details>
+          <details>
+            <summary>Насыяга же бөлүп төлөөгө алса болобу?</summary>
+            <p data-credit data-template="Ооба. Карточкалардагы төлөм {months} айга эсептелген. Мөөнөтүн жана алгачкы төгүмүн бюджетиңизге ылайыктап тандайбыз.">Ооба. Мөөнөтүн жана алгачкы төгүмүн бюджетиңизге ылайыктап тандайбыз.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ ПРИЗЫВ В КОНЦЕ ============ -->
+    <section class="section final">
+      <div class="container">
+        <div class="final__box">
+          <div>
+            <h2>Эмне иштеши керек экенин айтыңыз — калганын өзүбүз жасайбыз</h2>
+            <p>Чалуусуз жана ашыкча сунуштарсыз.</p>
+          </div>
+          <div class="final__buttons">
+            <a class="btn btn--sun btn--big" href="#calc"><i data-lucide="calculator"></i> Станцияны эсептөө</a>
+            <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясын тандагым келет.">
+              <img src="../img/whatsapp.svg" alt="" width="22" height="22"> WhatsApp’ка жазуу
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============ ПОДВАЛ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo logo--light" href="index.html">
+          <img src="../img/logo.svg" alt="" width="36" height="36">
+          <span>Kün Solar</span>
+        </a>
+        <p class="footer__text">Күн станцияларын толук орнотуу: Бишкек, Чүй облусу жана Кыргызстандын аймактары.</p>
+        <p class="footer__small">Баалар болжолдуу. Так наркты инженер келгенден кийин келишимде бекитебиз.</p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Бөлүмдөр</h2>
+        <ul class="footer__list">
+          <li><a href="#winter">Кышка</a></li>
+          <li><a href="#calc">Эсептөө</a></li>
+          <li><a href="#packages">Пакеттер</a></li>
+          <li><a href="#coal">Көмүрсүз</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="#faq">Суроолор</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Байланыш</h2>
+        <ul class="footer__list">
+          <li><img src="../img/whatsapp.svg" alt="" width="18" height="18"> <a href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясын тандагым келет.">WhatsApp</a></li>
+          <li><i data-lucide="phone"></i> <a class="js-phone" href="#">Телефон</a></li>
+          <!-- ЗАМЕНИТЬ: адрес и часы работы -->
+          <li><i data-lucide="map-pin"></i> Бишкек ш.</li>
+          <li><i data-lucide="clock"></i> Дүйшөмбү–ишемби, 9:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© 2026 Kün Solar</span>
+      <span class="footer__langs">
+        <a href="../index.html" lang="ru" hreflang="ru">Русский</a>
+        <a href="../en/index.html" lang="en" hreflang="en">English</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Панель внизу экрана (на телефоне) -->
+  <div class="mobile-bar">
+    <a class="btn btn--sun" href="#calc"><i data-lucide="calculator"></i> Эсептөө</a>
+    <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Саламатсызбы! Күн станциясын тандагым келет.">
+      <img src="../img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
+    </a>
+  </div>
+
+
+  <!-- Иконки: библиотека Lucide (https://lucide.dev), лежит в js/lucide.min.js -->
+  <script src="../js/lucide.min.js"></script>
+  <!-- Сначала цифры, потом скрипты, которые их используют -->
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
