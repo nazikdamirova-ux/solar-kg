@@ -178,7 +178,7 @@
                     <p class="sim__price" id="sim-price"></p>
                     <a class="sim__rent" id="sim-rent" href="#winter" hidden></a>
                   </div>
-                  <a class="btn btn--wa" id="sim-wa" href="#" target="_blank" rel="noopener"><img src="img/whatsapp.svg" alt="" width="20" height="20"> Получить расчет</a>
+                  <button class="btn btn--sun" id="sim-lead" type="button" data-lead="sim">Получить расчет</button>
                 </div>
               </div>
             </div>
@@ -227,9 +227,7 @@
 
             <div class="winter__buttons">
               <a class="btn btn--sun btn--big" href="#packages" data-show-mode="winter">Цены на зиму</a>
-              <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу взять аккумулятор на зиму.">
-                <img src="img/whatsapp.svg" alt="" width="22" height="22"> Взять на зиму
-              </a>
+              <button class="btn btn--wa btn--big" type="button" data-lead="winter" data-wa="Здравствуйте! Хочу взять аккумулятор на зиму.">Взять на зиму</button>
             </div>
           </div>
         </div>
@@ -434,10 +432,7 @@
                 <p class="result__label">Ориентир под ключ</p>
                 <p class="result__price" id="result-price" data-template="{price} сом"></p>
                 <p class="result__monthly" id="result-monthly" data-template="или {monthly} сом/мес в кредит на {months} мес"></p>
-                <a class="btn btn--wa btn--big btn--wide" id="result-wa" href="#" target="_blank" rel="noopener"
-                   data-intro="Здравствуйте! Рассчитал(а) станцию на сайте, хочу точную смету.">
-                  <img src="img/whatsapp.svg" alt="" width="22" height="22"> Получить смету в WhatsApp
-                </a>
+                <button class="btn btn--sun btn--big btn--wide" id="result-lead" type="button" data-lead="quiz" data-intro="Здравствуйте! Рассчитал(а) станцию на сайте, хочу точную смету.">Получить точную смету</button>
                 <p class="result__links">
                   <a id="result-package-link" href="#packages">Смотреть пакет</a>
                   <button class="link-button" id="result-restart" type="button">Пройти заново</button>
@@ -481,9 +476,7 @@
               <p class="package__price" data-package="antiblackout" data-template="от {price} сом" data-winter-template="{rent} сом/мес"></p>
               <p class="package__monthly" data-package="antiblackout" data-template="или {monthly} сом/мес" data-winter-template="на зиму, без покупки"></p>
               <p class="package__inside" data-package="antiblackout" data-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · панели {panels} шт." data-winter-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · без панелей"></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте, нужен комплект «Анти-Блэкаут»." data-wa-winter="Здравствуйте, хочу взять на зиму «Анти-Блэкаут» без панелей.">
-                <img src="img/whatsapp-green.svg" alt="" width="20" height="20"> Выбрать
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="antiblackout" data-wa="Здравствуйте, нужен комплект «Анти-Блэкаут»." data-wa-winter="Здравствуйте, хочу взять на зиму «Анти-Блэкаут» без панелей.">Выбрать</button>
             </div>
           </article>
 
@@ -502,9 +495,7 @@
               <p class="package__price" data-package="comfort" data-template="от {price} сом" data-winter-template="{rent} сом/мес"></p>
               <p class="package__monthly" data-package="comfort" data-template="или {monthly} сом/мес" data-winter-template="на зиму, без покупки"></p>
               <p class="package__inside" data-package="comfort" data-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · панели {panels} шт." data-winter-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · без панелей"></p>
-              <a class="btn btn--wa btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте, нужен комплект «Домашний комфорт»." data-wa-winter="Здравствуйте, хочу взять на зиму «Домашний комфорт» без панелей.">
-                <img src="img/whatsapp.svg" alt="" width="20" height="20"> Выбрать
-              </a>
+              <button class="btn btn--sun btn--wide" type="button" data-lead="pkg" data-lead-package="comfort" data-wa="Здравствуйте, нужен комплект «Домашний комфорт»." data-wa-winter="Здравствуйте, хочу взять на зиму «Домашний комфорт» без панелей.">Выбрать</button>
             </div>
           </article>
 
@@ -522,9 +513,7 @@
               <p class="package__price" data-package="clean" data-template="от {price} сом" data-winter-template="{rent} сом/мес"></p>
               <p class="package__monthly" data-package="clean" data-template="или {monthly} сом/мес" data-winter-template="на зиму, без покупки"></p>
               <p class="package__inside" data-package="clean" data-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · панели {panels} шт." data-winter-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · без панелей"></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте, нужен комплект «Чистый дом»." data-wa-winter="Здравствуйте, хочу взять на зиму «Чистый дом» без панелей.">
-                <img src="img/whatsapp-green.svg" alt="" width="20" height="20"> Выбрать
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="clean" data-wa="Здравствуйте, нужен комплект «Чистый дом»." data-wa-winter="Здравствуйте, хочу взять на зиму «Чистый дом» без панелей.">Выбрать</button>
             </div>
           </article>
 
@@ -542,9 +531,7 @@
               <p class="package__price" data-package="farmer" data-template="от {price} сом" data-winter-template="Только покупка"></p>
               <p class="package__monthly" data-package="farmer" data-template="или {monthly} сом/мес" data-winter-template="без сети нужны панели"></p>
               <p class="package__inside" data-package="farmer" data-template="Инвертор {inverter} кВт · АКБ {battery} кВт·ч · панели {panels} шт."></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте, нужен комплект «Фермер / Фазенда».">
-                <img src="img/whatsapp-green.svg" alt="" width="20" height="20"> Выбрать
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="farmer" data-wa="Здравствуйте, нужен комплект «Фермер / Фазенда».">Выбрать</button>
             </div>
           </article>
         </div>
@@ -605,9 +592,7 @@
               <p class="ev__price">Зарядка 7&nbsp;кВт — <b>от 39&nbsp;000 сом</b></p>
               <div class="ev__buttons">
                 <a class="btn btn--sun" href="#calc">Рассчитать станцию</a>
-                <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу заряжать электромобиль от солнца. Какая станция нужна?">
-                  <img src="img/whatsapp-green.svg" alt="" width="20" height="20"> Спросить
-                </a>
+                <button class="btn btn--light" type="button" data-lead="ev" data-wa="Здравствуйте! Хочу заряжать электромобиль от солнца. Какая станция нужна?">Спросить</button>
               </div>
             </div>
           </div>
@@ -781,10 +766,10 @@
         <div class="final__box">
           <div>
             <h2>Скажите, что должно работать, — остальное сделаем мы</h2>
-            <p>Без звонков и навязчивых продаж.</p>
+            <p>Инженер перезвонит в течение дня. Без навязчивых продаж.</p>
           </div>
           <div class="final__buttons">
-            <a class="btn btn--sun btn--big" href="#calc">Рассчитать станцию</a>
+            <button class="btn btn--sun btn--big" type="button" data-lead="final">Оставить заявку</button>
             <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
               <img src="img/whatsapp.svg" alt="" width="22" height="22"> Написать в WhatsApp
             </a>
@@ -856,5 +841,7 @@
   <!-- Сначала цифры, потом скрипты, которые их используют -->
   <script src="js/data.js"></script>
   <script src="js/script.js"></script>
+  <!-- Форма заявки: окно и отправка на сервер /api/leads -->
+  <script type="module" src="js/lead.js"></script>
 </body>
 </html>
