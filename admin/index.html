@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Заявки — Kun Solar</title>
+  <!-- Служебная страница: поисковики ее не показывают -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f10">
+
+  <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/google-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-page">
+
+  <!-- =========================================================
+       ПАНЕЛЬ АДМИНИСТРАТОРА: заявки с сайта
+       Данные приходят с сервера: GET /api/leads (api/leads.js).
+       Пароль хранится в Vercel → Settings → Environment Variables → ADMIN_PASSWORD.
+       ========================================================= -->
+
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+        <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
+      </a>
+      <span class="admin-header__label">Заявки</span>
+      <button class="btn btn--light btn--small admin-header__logout" id="logout" type="button" hidden>
+        <i data-lucide="log-out"></i> Выйти
+      </button>
+    </div>
+  </header>
+
+  <main class="container admin">
+
+    <!-- Вход -->
+    <section class="admin-login card" id="login">
+      <span class="admin-login__icon"><i data-lucide="lock-keyhole"></i></span>
+      <h1>Вход для администратора</h1>
+      <p class="admin-login__text">Здесь видны заявки, которые оставили на сайте.</p>
+      <form class="admin-login__form" id="login-form" novalidate>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="admin-login__error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn--sun btn--big btn--wide" id="login-button" type="submit">Войти</button>
+      </form>
+    </section>
+
+    <!-- Заявки -->
+    <section class="admin-panel" id="panel" hidden>
+      <div class="admin-top">
+        <div>
+          <h1>Заявки с сайта</h1>
+          <p class="admin-top__updated" id="updated" aria-live="polite"></p>
+        </div>
+        <div class="admin-top__actions">
+          <button class="btn btn--light btn--small" id="refresh" type="button"><i data-lucide="refresh-cw"></i> Обновить</button>
+          <button class="btn btn--light btn--small" id="export" type="button"><i data-lucide="download"></i> Скачать для Excel</button>
+        </div>
+      </div>
+
+      <div class="admin-filters" role="group" aria-label="Фильтр по статусу" id="filters">
+        <button type="button" class="admin-filter" data-status="all" aria-pressed="true">Все <b data-count="all">0</b></button>
+        <button type="button" class="admin-filter" data-status="new" aria-pressed="false">Новые <b data-count="new">0</b></button>
+        <button type="button" class="admin-filter" data-status="work" aria-pressed="false">В работе <b data-count="work">0</b></button>
+        <button type="button" class="admin-filter" data-status="done" aria-pressed="false">Готово <b data-count="done">0</b></button>
+        <button type="button" class="admin-filter" data-status="spam" aria-pressed="false">Спам <b data-count="spam">0</b></button>
+      </div>
+
+      <div class="field admin-search">
+        <label class="visually-hidden" for="search">Поиск</label>
+        <input id="search" type="search" placeholder="Поиск: имя, телефон, комментарий" autocomplete="off">
+      </div>
+
+      <div class="admin-list" id="list" aria-live="polite"></div>
+      <p class="admin-empty" id="empty" hidden></p>
+    </section>
+
+  </main>
+
+  <p class="admin-toast" id="toast" role="status" hidden></p>
+
+  <script src="../js/lucide.min.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
