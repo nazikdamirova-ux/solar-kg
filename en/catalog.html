@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Equipment catalog in plain words — Kün Solar</title>
+  <meta name="description" content="Solar panels, hybrid inverters, LiFePO4 batteries, heat pumps: what each device does for you. Prices in KGS.">
+
+  <meta property="og:title" content="Equipment catalog in plain words — Kün Solar">
+  <meta property="og:description" content="Panels, inverters, batteries and heat pumps: what each one does for you. Prices in KGS.">
+  <meta property="og:image" content="../img/og-ru.png">
+
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ru" href="../catalog.html">
+  <link rel="alternate" hreflang="ky" href="../ky/catalog.html">
+  <link rel="alternate" hreflang="en" href="catalog.html">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+
+  <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">
+        <img src="../img/logo.svg" alt="" width="36" height="36">
+        <span>Kün Solar</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html#limit">3 kW limit</a>
+        <a href="index.html#winter">For winter</a>
+        <a href="index.html#calc">Calculator</a>
+        <a href="index.html#packages">Packages</a>
+        <a class="nav__active" href="catalog.html">Catalog</a>
+        <a href="index.html#faq">FAQ</a>
+        <a class="btn btn--wa nav__mobile" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
+          <img src="../img/whatsapp.svg" alt="" width="20" height="20"> Message on WhatsApp
+        </a>
+        <a class="nav__mobile nav__phone js-phone" href="#">Phone</a>
+        <button class="theme-toggle nav__theme" type="button"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i> Switch theme</button>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Language">
+          <a href="../catalog.html" lang="ru" hreflang="ru" title="Русский">RU</a>
+          <a href="../ky/catalog.html" lang="ky" hreflang="ky" title="Кыргызча">KY</a>
+          <span class="lang__current" title="English">EN</span>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i></button>
+        <a class="btn btn--wa btn--small header__wa" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
+          <img src="../img/whatsapp.svg" alt="" width="18" height="18"> WhatsApp
+        </a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+          <i data-lucide="menu" class="menu-button__open"></i>
+          <i data-lucide="x" class="menu-button__close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Catalog</p>
+        <h1>Equipment in plain words</h1>
+        <p class="lead">What each device does for you. Specs in small print for the pros.</p>
+      </div>
+    </section>
+
+    <section class="section catalog">
+      <div class="container">
+
+        <!-- Фильтр: data-filter у кнопки должен совпадать со словом в data-tags у товара -->
+        <div class="filters">
+          <button class="filter filter--active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="outages">Outage backup</button>
+          <button class="filter" type="button" data-filter="coal">Coal-free</button>
+          <button class="filter" type="button" data-filter="farm">Farm &amp; cottage</button>
+          <button class="filter" type="button" data-filter="savings">Savings</button>
+        </div>
+
+        <!-- Товары. Цены меняйте прямо в карточках (и в ky/catalog.html) -->
+        <div class="products">
+
+          <article class="product card" data-tags="outages coal farm savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="solar-panel"></i></span> Solar panel</div>
+            <h2>Harvests energy even in winter</h2>
+            <ul>
+              <li><i data-lucide="check"></i> 3.2 mm glass withstands hail up to 25 mm</li>
+              <li><i data-lucide="check"></i> Lasts 25 years or more</li>
+            </ul>
+            <p class="product__specs">N-type, 580 W, 22%+ efficiency, 2278 × 1134 mm</p>
+            <div class="product__bottom">
+              <p class="product__price">from 9,900 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 580 W solar panel. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Hybrid inverter</div>
+            <h2>The system's brain: it picks the source</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Switches to battery in 0.01 s</li>
+              <li><i data-lucide="check"></i> Control it from your phone</li>
+            </ul>
+            <p class="product__specs">Single-phase, 6 kW, 2 MPPT, Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">from 79,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 6 kW hybrid inverter. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Hybrid inverter</div>
+            <h2>For large homes with electric heating</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Handles heating and EV charging</li>
+              <li><i data-lucide="check"></i> Add more power later</li>
+            </ul>
+            <p class="product__specs">Three-phase, 12 kW, 2 MPPT, parallel operation</p>
+            <div class="product__bottom">
+              <p class="product__price">from 175,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 12 kW three-phase hybrid inverter. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="battery-full"></i></span> Battery</div>
+            <h2>Backup power for nights and outages</h2>
+            <ul>
+              <li><i data-lucide="check"></i> LiFePO4: safe chemistry that won't burn</li>
+              <li><i data-lucide="check"></i> 6,000+ cycles, about 15 years</li>
+            </ul>
+            <p class="product__specs">LiFePO4, 5 kWh, 51.2 V, modular</p>
+            <div class="product__bottom">
+              <p class="product__price">from 89,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 5 kWh LiFePO4 battery. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="server"></i></span> Battery</div>
+            <h2>A full day off the grid for the whole home</h2>
+            <ul>
+              <li><i data-lucide="check"></i> For long outages and farms</li>
+              <li><i data-lucide="check"></i> Grows with your needs</li>
+            </ul>
+            <p class="product__specs">LiFePO4, 16 kWh, rack-mounted, BMS with Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">from 265,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 16 kWh LiFePO4 battery. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="thermometer-sun"></i></span> Heat pump</div>
+            <h2>Heat from outdoor air instead of coal</h2>
+            <ul>
+              <li><i data-lucide="check"></i> 1 kWh of power gives up to 3–4 kWh of heat</li>
+              <li><i data-lucide="check"></i> No ash, no soot</li>
+            </ul>
+            <p class="product__specs">Air-to-water, 9 kW, runs down to −25 °C</p>
+            <div class="product__bottom">
+              <p class="product__price">kit from 390,000 KGS</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 9 kW heat pump. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="coal">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="flame"></i></span> Hybrid boiler</div>
+            <h2>Solar heat by day, grid power at night</h2>
+            <ul>
+              <li><i data-lucide="check"></i> An easy switch from coal</li>
+              <li><i data-lucide="check"></i> Installs next to your old boiler</li>
+            </ul>
+            <p class="product__specs">6–12 kW electric boiler, controlled by the inverter</p>
+            <div class="product__bottom">
+              <p class="product__price">from 45,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the hybrid electric boiler. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="gauge"></i></span> Two-way meter</div>
+            <h2>Tracks energy both ways</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Shows what you took from and sent to the grid</li>
+              <li><i data-lucide="check"></i> We help with the utility paperwork</li>
+            </ul>
+            <p class="product__specs">Bidirectional meter, approval and installation</p>
+            <div class="product__bottom">
+              <p class="product__price">kit from 18,000 KGS</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the two-way meter and the paperwork. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="plug-zap"></i></span> EV charger</div>
+            <h2>Charge your car with sunshine</h2>
+            <ul>
+              <li><i data-lucide="check"></i> For Chinese and European cars</li>
+              <li><i data-lucide="check"></i> At home, no lines</li>
+            </ul>
+            <p class="product__specs">7 kW, Type 2 or GB/T, Wi-Fi</p>
+            <div class="product__bottom">
+              <p class="product__price">from 39,000 KGS each</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the 7 kW EV charging station. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="farm">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="droplets"></i></span> Solar pump</div>
+            <h2>Water for livestock and fields, no wires</h2>
+            <ul>
+              <li><i data-lucide="check"></i> No power line needed</li>
+              <li><i data-lucide="check"></i> For sheepfolds and pastures</li>
+            </ul>
+            <p class="product__specs">Submersible, 1.1–2.2 kW, MPPT, lift up to 100 m</p>
+            <div class="product__bottom">
+              <p class="product__price">kit from 59,000 KGS</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in the solar well pump. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages coal farm savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="wrench"></i></span> Mounting</div>
+            <h2>Holds panels firm in wind and snow</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Aluminum and galvanized steel won't rust</li>
+              <li><i data-lucide="check"></i> For any roof or the ground</li>
+            </ul>
+            <p class="product__specs">Aluminum or steel, rated for wind and snow loads</p>
+            <div class="product__bottom">
+              <p class="product__price">from 2,900 KGS per panel</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in panel mounting. Could you tell me the price and availability?">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Check availability
+              </a>
+            </div>
+          </article>
+
+          <article class="product card" data-tags="outages savings">
+            <div class="product__top"><span class="icon-badge"><i data-lucide="smartphone"></i></span> Monitoring</div>
+            <h2>Your whole system on your phone</h2>
+            <ul>
+              <li><i data-lucide="check"></i> Output, battery charge and savings</li>
+              <li><i data-lucide="check"></i> Alerts when the grid goes down</li>
+            </ul>
+            <p class="product__specs">Wi-Fi or 4G, app for iOS and Android</p>
+            <div class="product__bottom">
+              <p class="product__price">Included in every package</p>
+              <a class="btn btn--wa btn--small btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello! I'm interested in monitoring my system from my phone.">
+                <img src="../img/whatsapp.svg" alt="" width="18" height="18"> Ask a question
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="catalog-hint">
+          <div>
+            <h2>Don't want to build it yourself?</h2>
+            <p>A ready package: everything compatible, one turnkey price.</p>
+          </div>
+          <a class="btn btn--sun" href="index.html#packages">See packages <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <p class="catalog-note">Prices are estimates. The final price is fixed in the contract after an engineer's visit.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============ ПОДВАЛ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo logo--light" href="index.html">
+          <img src="../img/logo.svg" alt="" width="36" height="36">
+          <span>Kün Solar</span>
+        </a>
+        <p class="footer__text">Turnkey solar power systems: Bishkek, Chuy Region and across Kyrgyzstan.</p>
+        <p class="footer__small">Prices are estimates. The final price is fixed in the contract after an engineer's visit.</p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Sections</h2>
+        <ul class="footer__list">
+          <li><a href="index.html#winter">For winter</a></li>
+          <li><a href="index.html#calc">Calculator</a></li>
+          <li><a href="index.html#packages">Packages</a></li>
+          <li><a href="index.html#coal">No coal</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Contact</h2>
+        <ul class="footer__list">
+          <li><img src="../img/whatsapp.svg" alt="" width="18" height="18"> <a href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">WhatsApp</a></li>
+          <li><i data-lucide="phone"></i> <a class="js-phone" href="#">Phone</a></li>
+          <!-- ЗАМЕНИТЬ: адрес и часы работы -->
+          <li><i data-lucide="map-pin"></i> Bishkek</li>
+          <li><i data-lucide="clock"></i> Mon–Sat, 9:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© 2026 Kün Solar</span>
+      <span class="footer__langs">
+        <a href="../catalog.html" lang="ru" hreflang="ru">Русский</a>
+        <a href="../ky/catalog.html" lang="ky" hreflang="ky">Кыргызча</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn--sun" href="index.html#calc"><i data-lucide="calculator"></i> Calculate</a>
+    <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
+      <img src="../img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
+    </a>
+  </div>
+
+
+  <!-- Иконки: библиотека Lucide (https://lucide.dev), лежит в js/lucide.min.js -->
+  <script src="../js/lucide.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
