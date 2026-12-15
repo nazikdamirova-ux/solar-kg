@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Equipment catalog in plain words — Kün Solar</title>
+  <title>Equipment catalog in plain words — Kun Solar</title>
   <meta name="description" content="Solar panels, hybrid inverters, LiFePO4 batteries, heat pumps: what each device does for you. Prices in KGS.">
 
-  <meta property="og:title" content="Equipment catalog in plain words — Kün Solar">
+  <meta property="og:title" content="Equipment catalog in plain words — Kun Solar">
   <meta property="og:description" content="Panels, inverters, batteries and heat pumps: what each one does for you. Prices in KGS.">
-  <meta property="og:image" content="../img/og-ru.png">
+  <meta property="og:image" content="https://solar-kg.vercel.app/img/og-en.jpg">
 
   <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="ru" href="../catalog.html">
   <link rel="alternate" hreflang="ky" href="../ky/catalog.html">
   <link rel="alternate" hreflang="en" href="catalog.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f10">
 
   <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/google-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -26,15 +28,14 @@
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="index.html">
-        <img src="../img/logo.svg" alt="" width="36" height="36">
-        <span>Kün Solar</span>
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+        <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
       </a>
 
       <nav class="nav">
-        <a href="index.html#limit">3 kW limit</a>
         <a href="index.html#winter">For winter</a>
-        <a href="index.html#calc">Calculator</a>
         <a href="index.html#packages">Packages</a>
+        <a href="index.html#ev">EV charging</a>
         <a class="nav__active" href="catalog.html">Catalog</a>
         <a href="index.html#faq">FAQ</a>
         <a class="btn btn--wa nav__mobile" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
@@ -65,7 +66,6 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">Catalog</p>
         <h1>Equipment in plain words</h1>
         <p class="lead">What each device does for you. Specs in small print for the pros.</p>
       </div>
@@ -87,6 +87,7 @@
         <div class="products">
 
           <article class="product card" data-tags="outages coal farm savings">
+            <img class="product__photo" src="../img/photos/p-panel.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="solar-panel"></i></span> Solar panel</div>
             <h2>Harvests energy even in winter</h2>
             <ul>
@@ -103,6 +104,7 @@
           </article>
 
           <article class="product card" data-tags="outages savings">
+            <img class="product__photo" src="../img/photos/p-inverter.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Hybrid inverter</div>
             <h2>The system's brain: it picks the source</h2>
             <ul>
@@ -119,6 +121,7 @@
           </article>
 
           <article class="product card" data-tags="coal savings">
+            <img class="product__photo" src="../img/photos/p-inverter3.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Hybrid inverter</div>
             <h2>For large homes with electric heating</h2>
             <ul>
@@ -135,6 +138,7 @@
           </article>
 
           <article class="product card" data-tags="outages farm">
+            <img class="product__photo" src="../img/photos/p-battery.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="battery-full"></i></span> Battery</div>
             <h2>Backup power for nights and outages</h2>
             <ul>
@@ -151,6 +155,7 @@
           </article>
 
           <article class="product card" data-tags="outages farm">
+            <img class="product__photo" src="../img/photos/p-battery-rack.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="server"></i></span> Battery</div>
             <h2>A full day off the grid for the whole home</h2>
             <ul>
@@ -167,6 +172,7 @@
           </article>
 
           <article class="product card" data-tags="coal">
+            <img class="product__photo" src="../img/photos/p-heatpump.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="thermometer-sun"></i></span> Heat pump</div>
             <h2>Heat from outdoor air instead of coal</h2>
             <ul>
@@ -183,6 +189,7 @@
           </article>
 
           <article class="product card" data-tags="coal">
+            <img class="product__photo" src="../img/photos/p-boiler.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="flame"></i></span> Hybrid boiler</div>
             <h2>Solar heat by day, grid power at night</h2>
             <ul>
@@ -199,6 +206,7 @@
           </article>
 
           <article class="product card" data-tags="savings">
+            <img class="product__photo" src="../img/photos/p-meter.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="gauge"></i></span> Two-way meter</div>
             <h2>Tracks energy both ways</h2>
             <ul>
@@ -215,6 +223,7 @@
           </article>
 
           <article class="product card" data-tags="savings">
+            <img class="product__photo" src="../img/photos/p-ev-charger.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="plug-zap"></i></span> EV charger</div>
             <h2>Charge your car with sunshine</h2>
             <ul>
@@ -231,6 +240,7 @@
           </article>
 
           <article class="product card" data-tags="farm">
+            <img class="product__photo" src="../img/photos/p-pump.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="droplets"></i></span> Solar pump</div>
             <h2>Water for livestock and fields, no wires</h2>
             <ul>
@@ -247,6 +257,7 @@
           </article>
 
           <article class="product card" data-tags="outages coal farm savings">
+            <img class="product__photo" src="../img/photos/p-mount.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="wrench"></i></span> Mounting</div>
             <h2>Holds panels firm in wind and snow</h2>
             <ul>
@@ -263,6 +274,7 @@
           </article>
 
           <article class="product card" data-tags="outages savings">
+            <img class="product__photo" src="../img/photos/p-app.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="smartphone"></i></span> Monitoring</div>
             <h2>Your whole system on your phone</h2>
             <ul>
@@ -285,7 +297,7 @@
             <h2>Don't want to build it yourself?</h2>
             <p>A ready package: everything compatible, one turnkey price.</p>
           </div>
-          <a class="btn btn--sun" href="index.html#packages">See packages <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--sun" href="index.html#packages">See packages</a>
         </div>
 
         <p class="catalog-note">Prices are estimates. The final price is fixed in the contract after an engineer's visit.</p>
@@ -299,8 +311,8 @@
     <div class="container footer__grid">
       <div>
         <a class="logo logo--light" href="index.html">
-          <img src="../img/logo.svg" alt="" width="36" height="36">
-          <span>Kün Solar</span>
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+          <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
         </a>
         <p class="footer__text">Turnkey solar power systems: Bishkek, Chuy Region and across Kyrgyzstan.</p>
         <p class="footer__small">Prices are estimates. The final price is fixed in the contract after an engineer's visit.</p>
@@ -313,6 +325,7 @@
           <li><a href="index.html#calc">Calculator</a></li>
           <li><a href="index.html#packages">Packages</a></li>
           <li><a href="index.html#coal">No coal</a></li>
+          <li><a href="index.html#ev">EV charging</a></li>
           <li><a href="catalog.html">Catalog</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
         </ul>
@@ -331,7 +344,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <span>© 2026 Kün Solar</span>
+      <span>© 2026 Kun Solar</span>
       <span class="footer__langs">
         <a href="../catalog.html" lang="ru" hreflang="ru">Русский</a>
         <a href="../ky/catalog.html" lang="ky" hreflang="ky">Кыргызча</a>
@@ -340,7 +353,7 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn--sun" href="index.html#calc"><i data-lucide="calculator"></i> Calculate</a>
+    <a class="btn btn--sun" href="index.html#calc">Calculate</a>
     <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
       <img src="../img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
     </a>

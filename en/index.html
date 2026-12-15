@@ -3,40 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Turnkey Solar Power Systems in Bishkek — Kün Solar</title>
+  <title>Turnkey Solar Power Systems in Bishkek — Kun Solar</title>
   <meta name="description" content="Turnkey solar power systems with battery storage in Bishkek and the Chuy Region. Lights stay on under the 3 kW limit and during outages, with coal-free heating. Get an estimate in 2 minutes, no call needed.">
 
   <!-- Превью ссылки в WhatsApp и соцсетях.
-       После публикации впишите полный адрес картинки, например https://ваш-сайт.kg/img/og-ru.png -->
-  <meta property="og:title" content="Turnkey Solar Power Systems in Bishkek — Kün Solar">
+       После публикации впишите полный адрес картинки, например https://ваш-сайт.kg/img/og-en.jpg -->
+  <meta property="og:title" content="Turnkey Solar Power Systems in Bishkek — Kun Solar">
   <meta property="og:description" content="Power without outages and heat without coal. New: a winter battery — no need to buy a system.">
-  <meta property="og:image" content="../img/og-ru.png">
+  <meta property="og:image" content="https://solar-kg.vercel.app/img/og-en.jpg">
 
   <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="ru" href="../index.html">
   <link rel="alternate" hreflang="ky" href="../ky/index.html">
   <link rel="alternate" hreflang="en" href="index.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f10">
 
   <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/google-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="has-hero">
 
   <!-- ============ ШАПКА ============ -->
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="index.html">
-        <img src="../img/logo.svg" alt="" width="36" height="36">
-        <span>Kün Solar</span>
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+        <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
       </a>
 
       <nav class="nav">
-        <a href="#limit">3 kW limit</a>
         <a href="#winter">For winter</a>
-        <a href="#calc">Calculator</a>
         <a href="#packages">Packages</a>
+        <a href="#ev">EV charging</a>
         <a href="catalog.html">Catalog</a>
         <a href="#faq">FAQ</a>
         <!-- Эти две ссылки видно только в мобильном меню -->
@@ -68,48 +69,24 @@
   <main>
 
     <!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+    <!-- Большое фото, заголовок поверх. Фото с Unsplash (автор — в README).
+         Свое фото: положите в img/ и замените src (лучше шириной от 2000 px) -->
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <a class="pill pill--new" href="#winter"><span class="pill__tag">New</span> A battery for winter — no system to buy <i data-lucide="arrow-right"></i></a>
+      <div class="hero__media">
+        <img src="../img/hero.webp" alt="Rooftop solar panels at sunset with mountains on the horizon" width="2400" height="1600" fetchpriority="high">
 
-          <h1><span class="hero__accent">Evening light</span> and <span class="nowrap">coal-free</span> heat</h1>
-
-          <p class="hero__subtitle">
-            Turnkey solar with battery storage in Bishkek and the Chuy Region. Your home won't trip at the 3&nbsp;kW limit or go cold in an outage.
-          </p>
-
+        <div class="hero__content">
+          <h1>Evening light and coal&#8209;free heat</h1>
+          <p class="hero__subtitle">Turnkey solar with battery storage in Bishkek and the Chuy Region. Your home won't trip at the 3&nbsp;kW limit.</p>
           <div class="hero__buttons">
-            <a class="btn btn--sun btn--big" href="#calc">
-              <i data-lucide="calculator"></i> Get an estimate in 2 minutes
-            </a>
-            <a class="btn btn--ghost btn--big" href="#packages">View packages</a>
+            <a class="btn btn--sun btn--big" href="#calc">Get an estimate in 2 minutes</a>
+            <a class="btn btn--glass btn--big" href="#packages">Packages and prices</a>
           </div>
-
-          <ul class="hero__perks">
-            <li><i data-lucide="check"></i> Free engineer visit</li>
-            <li><i data-lucide="check"></i> Price fixed in the contract</li>
-            <li><i data-lucide="check"></i> Financing available</li>
-          </ul>
         </div>
 
-        <div class="hero__image">
-          <!-- Фото с Unsplash (автор — в README). Свое фото: положите в img/ и замените src -->
-          <img src="../img/hero.webp" alt="Homes with solar panels on the roof on a sunny day" width="1100" height="880" fetchpriority="high">
-          <p class="hero__badge hero__badge--top">
-            <i data-lucide="battery-charging"></i> Grid down — home on battery in 0.01 s
-          </p>
-          <p class="hero__badge hero__badge--bottom">
-            <i data-lucide="leaf"></i> Heating without coal or soot
-          </p>
-        </div>
-      </div>
-
-      <div class="container">
-        <ul class="stats">
+        <ul class="hero__facts">
           <li><b>0.01 s</b><span>switch to battery</span></li>
           <li><b>1–3 days</b><span>install and launch</span></li>
-          <li><b>25+ years</b><span>panel lifespan</span></li>
           <li><b data-package="antiblackout" data-template="from {price}">from 165,000</b><span>KGS, turnkey</span></li>
         </ul>
       </div>
@@ -120,37 +97,30 @@
     <!-- Логика — в js/script.js (раздел 9). Тексты сообщений лежат в data-атрибутах секции -->
     <section class="section limit" id="limit"
       data-kw="kW"
-      data-tripped="The meter will cut power: {over} kW over the limit" data-within="Within the limit: {load} kW"
-      data-solar="{grid} kW from the grid, {batt} kW from the battery. The lights stay on." data-solarok="{grid} kW from the grid. Battery on standby."
-      data-need="Over the 4-hour evening peak, the battery will supply about {kwh} kWh. Best fit: “{name}”{extra}." data-extra=" + an extra {kwh} kWh battery"
-      data-none="Your load exceeds our standard packages — we'll design a custom system." data-noexcess="You're within the limit. The system still keeps the lights on during outages."
-      data-price="from {price} KGS" data-rent="or for winter, no purchase — {rent} KGS a month"
+      data-tripped="Over the limit by {over} kW" data-within="Within the limit: {load} kW"
+      data-solar="Grid {grid} + battery {batt} kW" data-solarok="Battery on standby"
+      data-need="Best fit: “{name}”{extra}" data-extra=" + {kwh} kWh battery"
+      data-none="We'll design a custom system" data-noexcess="The system keeps the lights on in outages"
+      data-price="from {price} KGS" data-rent="or rent for winter — {rent}&nbsp;KGS/month"
       data-wa="Hello! My evening peak is {load} kW and my limit is {limit} kW. I want to stay within the limit: a system or a winter battery.">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">Winter 2026</p>
           <h2>Three problems — one system</h2>
-          <p class="lead">The system buffers your home from the meter: the grid supplies up to the limit, the battery covers the peak.</p>
+          <p class="lead">Your home takes no more than the limit from the grid, and the battery covers the peak.</p>
         </div>
 
         <div class="pains">
           <article class="pain" id="limit-peak">
-            <span class="pain__icon"><i data-lucide="zap-off"></i></span>
             <h3>3 kW limit at peak hours</h3>
             <p>From 7:00 to 9:00 and 18:00 to 22:00, the meter cuts power if you go over. <a class="src" href="https://24.kg/article/v-kyrgyzstane-ogranichat-potreblenie-elektrichestva-v-chasy-pik-do-3-kilovatt" target="_blank" rel="noopener">24.kg</a></p>
-            <p class="pain__fix"><i data-lucide="arrow-right"></i> The battery handles the peak</p>
           </article>
           <article class="pain" id="pain-coal">
-            <span class="pain__icon"><i data-lucide="flame"></i></span>
             <h3>Heating with coal is a chore</h3>
-            <p>Coal has to be bought, stored and fed into the stove, and the ash and soot end up in the yard and the house.</p>
-            <p class="pain__fix"><i data-lucide="arrow-right"></i> Electric heating instead of a coal stove</p>
+            <p>Buy it, store it, feed the stove — and live with the ash and soot.</p>
           </article>
           <article class="pain" id="pain-price">
-            <span class="pain__icon"><i data-lucide="trending-up"></i></span>
             <h3>Power and coal prices are rising</h3>
             <p>Since May 1, 2026, a kWh costs 1.64 KGS (up from 1.37); coal starts at 7,000 KGS a ton. <a class="src" href="https://kaktus.media/doc/543901_s_1_maia_povysilis_tarify_na_svet._komy_i_skolko_nado_platit.html" target="_blank" rel="noopener">Kaktus.media</a> <a class="src" href="https://economist.kg/enierghietika/2026/11/08/ugol-predelnye-ceny-kyrgyzstan-2026/" target="_blank" rel="noopener">Economist.kg</a></p>
-            <p class="pain__fix"><i data-lucide="arrow-right"></i> Power from your roof doesn't go up in price</p>
           </article>
         </div>
 
@@ -158,70 +128,61 @@
           <div class="sim__top">
             <div>
               <h3>Test your evening</h3>
-              <p class="sim__sub">Select what's on from 18:00 to 22:00</p>
-            </div>
-            <fieldset class="sim__limits">
-              <legend>Your limit</legend>
-              <label><input type="radio" name="limit" value="3" checked> 3 kW — house or apartment</label>
-              <label><input type="radio" name="limit" value="5"> 5 kW — apartment building with electric heating</label>
-            </fieldset>
-          </div>
-
-          <div class="appls">
-            <label class="appl appl--base">
-              <input type="checkbox" data-kw="0.6" checked disabled>
-              <span class="appl__name">Fridge, lights, TV, internet</span><span class="appl__kw">0.6 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="2" checked>
-              <span class="appl__name">Kettle</span><span class="appl__kw">2 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="2" checked>
-              <span class="appl__name">Space heater</span><span class="appl__kw">2 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="2.5">
-              <span class="appl__name">Electric stove</span><span class="appl__kw">2.5 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="2">
-              <span class="appl__name">Washing machine</span><span class="appl__kw">2 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="2">
-              <span class="appl__name">Water heater</span><span class="appl__kw">2 kW</span>
-            </label>
-            <label class="appl">
-              <input type="checkbox" data-kw="1.2">
-              <span class="appl__name">AC in heating mode</span><span class="appl__kw">1.2 kW</span>
-            </label>
-          </div>
-
-          <div class="meter" aria-live="polite">
-            <div class="meter__row" id="row-now">
-              <p class="meter__label">Now</p>
-              <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--over"></span><span class="meter__limit"></span></div>
-              <p class="meter__text"><i data-lucide="zap-off"></i><span></span></p>
-            </div>
-            <div class="meter__row" id="row-solar">
-              <p class="meter__label">With solar</p>
-              <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--batt"></span><span class="meter__limit"></span></div>
-              <p class="meter__text"><i data-lucide="battery-charging"></i><span></span></p>
+              <p class="sim__sub">What's on from 18:00 to 22:00?</p>
             </div>
           </div>
 
-          <div class="sim__result">
-            <p class="sim__need" id="sim-need"></p>
-            <div class="sim__buy">
-              <div class="sim__prices">
-                <p class="sim__price" id="sim-price"></p>
-                <a class="sim__rent" id="sim-rent" href="#winter" hidden></a>
+          <!-- Слева — что включено, справа — что будет со счетчиком -->
+          <div class="sim__body">
+            <div class="appls">
+              <label class="appl appl--base">
+                <input type="checkbox" data-kw="0.6" checked disabled>
+                <span class="appl__name">Lights, fridge, TV</span><span class="appl__kw">0.6 kW</span>
+              </label>
+              <label class="appl">
+                <input type="checkbox" data-kw="2" checked>
+                <span class="appl__name">Kettle</span><span class="appl__kw">2 kW</span>
+              </label>
+              <label class="appl">
+                <input type="checkbox" data-kw="2" checked>
+                <span class="appl__name">Space heater</span><span class="appl__kw">2 kW</span>
+              </label>
+              <label class="appl">
+                <input type="checkbox" data-kw="2.5">
+                <span class="appl__name">Electric stove</span><span class="appl__kw">2.5 kW</span>
+              </label>
+              <label class="appl">
+                <input type="checkbox" data-kw="2">
+                <span class="appl__name">Water heater</span><span class="appl__kw">2 kW</span>
+              </label>
+            </div>
+
+            <div class="sim__output">
+              <div class="meter" aria-live="polite">
+                <div class="meter__row" id="row-now">
+                  <p class="meter__label">Now</p>
+                  <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--over"></span><span class="meter__limit"></span></div>
+                  <p class="meter__text"><i data-lucide="zap-off"></i><span></span></p>
+                </div>
+                <div class="meter__row" id="row-solar">
+                  <p class="meter__label">With solar</p>
+                  <div class="meter__track"><span class="meter__fill meter__fill--grid"></span><span class="meter__fill meter__fill--batt"></span><span class="meter__limit"></span></div>
+                  <p class="meter__text"><i data-lucide="battery-charging"></i><span></span></p>
+                </div>
               </div>
-              <a class="btn btn--wa" id="sim-wa" href="#" target="_blank" rel="noopener"><img src="../img/whatsapp.svg" alt="" width="20" height="20"> Get an estimate</a>
+
+              <div class="sim__result">
+                <p class="sim__need" id="sim-need"></p>
+                <div class="sim__buy">
+                  <div class="sim__prices">
+                    <p class="sim__price" id="sim-price"></p>
+                    <a class="sim__rent" id="sim-rent" href="#winter" hidden></a>
+                  </div>
+                  <a class="btn btn--wa" id="sim-wa" href="#" target="_blank" rel="noopener"><img src="../img/whatsapp.svg" alt="" width="20" height="20"> Get an estimate</a>
+                </div>
+              </div>
             </div>
           </div>
-          <p class="sim__note">Estimate based on typical power ratings. Exact sizing after an engineer's visit.</p>
         </div>
       </div>
     </section>
@@ -229,49 +190,47 @@
 
     <!-- ============ 2а. НОВОЕ: АККУМУЛЯТОР НА ЗИМУ ============ -->
     <!-- Аренда инвертора и аккумулятора без панелей на время лимитов. Цены аренды — в js/data.js (WINTER_RENT) -->
-    <section class="section section--tint" id="winter">
-      <div class="container winter">
-        <div class="winter__text">
+    <section class="section section--dark" id="winter">
+      <div class="container">
+        <div class="section__head">
           <p class="eyebrow">New</p>
           <h2>A battery for winter — no system to buy</h2>
-          <p class="lead">We install a battery only for the months the limit applies. No panels needed: it charges from the grid when there is no limit and powers your home during peak hours.</p>
-
-          <ol class="winter__steps">
-            <li><b>Installed in 1 day</b><span>The inverter and battery sit next to your fuse box. No panels and no roof work.</span></li>
-            <li><b>Pay only in winter</b><span data-winter-package="antiblackout" data-template="From {rent} KGS a month while the limit applies.">Monthly, while the limit applies.</span></li>
-            <li><b>In spring, you choose</b><span>We take the equipment back — or you keep it and add panels. The rent you paid counts toward the system.</span></li>
-          </ol>
-
-          <div class="winter__buttons">
-            <a class="btn btn--sun btn--big" href="#packages" data-show-mode="winter"><i data-lucide="battery-charging"></i> Winter prices</a>
-            <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like a battery for winter.">
-              <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Get one for winter
-            </a>
-          </div>
+          <p class="lead">Installed for the limit season, without panels. It charges when there is no limit and powers your home at peak hours.</p>
         </div>
 
-        <!-- Схема суток: когда аккумулятор заряжается и когда отдает энергию -->
-        <div class="day card">
-          <p class="day__title">A day with the battery</p>
-          <div class="day__bar" aria-hidden="true">
-            <span class="day__seg day__seg--charge" style="flex-grow:7"><i data-lucide="battery-charging"></i></span>
-            <span class="day__seg day__seg--peak" style="flex-grow:2"><i data-lucide="zap"></i></span>
-            <span class="day__seg day__seg--charge" style="flex-grow:9"><i data-lucide="battery-charging"></i></span>
-            <span class="day__seg day__seg--peak" style="flex-grow:4"><i data-lucide="zap"></i></span>
-            <span class="day__seg day__seg--charge" style="flex-grow:2"></span>
+        <div class="winter">
+          <!-- Схема суток: когда аккумулятор заряжается и когда отдает энергию -->
+          <div class="day card">
+            <p class="day__title">A day with the battery</p>
+            <div class="day__bar" aria-hidden="true">
+              <span class="day__seg day__seg--charge" style="flex-grow:7"><i data-lucide="battery-charging"></i></span>
+              <span class="day__seg day__seg--peak" style="flex-grow:2"><i data-lucide="zap"></i></span>
+              <span class="day__seg day__seg--charge" style="flex-grow:9"><i data-lucide="battery-charging"></i></span>
+              <span class="day__seg day__seg--peak" style="flex-grow:4"><i data-lucide="zap"></i></span>
+              <span class="day__seg day__seg--charge" style="flex-grow:2"></span>
+            </div>
+            <div class="day__hours" aria-hidden="true">
+              <span style="left:0%">0</span><span style="left:29.17%">7</span><span style="left:37.5%">9</span><span style="left:75%">18</span><span style="left:91.67%">22</span><span style="left:100%">24</span>
+            </div>
+            <ul class="day__legend">
+              <li><span class="day__dot day__dot--charge"></span> No limit — the battery charges from the grid</li>
+              <li><span class="day__dot day__dot--peak"></span> Peak hours 7–9 and 18–22 — the battery covers anything above 3 kW</li>
+            </ul>
           </div>
-          <div class="day__hours" aria-hidden="true">
-            <span style="left:0%">0</span><span style="left:29.17%">7</span><span style="left:37.5%">9</span><span style="left:75%">18</span><span style="left:91.67%">22</span><span style="left:100%">24</span>
-          </div>
-          <ul class="day__legend">
-            <li><span class="day__dot day__dot--charge"></span> No limit — the battery charges from the grid</li>
-            <li><span class="day__dot day__dot--peak"></span> Peak hours 7–9 and 18–22 — up to 3 kW from the grid, the battery covers the rest</li>
-          </ul>
 
-          <div class="day__example">
-            <p class="day__case">19:00 · kettle + heater + lights = 4.6 kW</p>
-            <p class="day__row day__row--bad"><i data-lucide="zap-off"></i> Without the battery — the meter cuts power</p>
-            <p class="day__row day__row--good"><i data-lucide="battery-charging"></i> With the battery — 3 kW from the grid, 1.6 kW from the battery</p>
+          <div class="winter__side">
+            <ol class="winter__steps">
+              <li><b>Installed in 1 day</b><span>Inverter and battery next to your fuse box. No roof work.</span></li>
+              <li><b>Pay only in winter</b><span data-winter-package="antiblackout" data-template="From {rent} KGS a month while the limit applies.">Monthly, while the limit applies.</span></li>
+              <li><b>In spring, you choose</b><span>We take it back, or you add panels — the rent counts toward the system.</span></li>
+            </ol>
+
+            <div class="winter__buttons">
+              <a class="btn btn--sun btn--big" href="#packages" data-show-mode="winter">Winter prices</a>
+              <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like a battery for winter.">
+                <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Get one for winter
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -280,12 +239,11 @@
 
     <!-- ============ 3. КВИЗ «ПОДБОР ПО ТЕХНИКЕ» ============ -->
     <!-- Логика — в js/script.js (раздел 7), мощность техники — в js/data.js -->
-    <section class="section section--gray" id="calc">
+    <section class="section" id="calc">
       <div class="container">
-        <div class="section__head section__head--center">
-          <p class="eyebrow">2-minute estimate</p>
+        <div class="section__head">
           <h2>We'll match a system to your appliances</h2>
-          <p class="lead">Three questions — no kilowatts, no calls.</p>
+          <p class="lead">Three questions, 2 minutes — no kilowatts, no calls.</p>
         </div>
 
         <div class="quiz card">
@@ -303,35 +261,35 @@
                   <input type="radio" name="place" value="house">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="house"></i></span>
-                    <span><span class="option__name">Private house</span> <small>City, suburb, residential district</small></span>
+                    <span><span class="option__name">Private house</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="place" value="apartment">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="building-2"></i></span>
-                    <span><span class="option__name">Apartment</span> <small>Backup during outages</small></span>
+                    <span><span class="option__name">Apartment</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="place" value="dacha">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="tent-tree"></i></span>
-                    <span><span class="option__name">Country house or retreat</span> <small>Issyk-Kul, mountain gorges, out of town</small></span>
+                    <span><span class="option__name">Country house or retreat</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="place" value="farm">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="tractor"></i></span>
-                    <span><span class="option__name">Farm, sheepfold, pasture</span> <small>No grid or a weak one</small></span>
+                    <span><span class="option__name">Farm, sheepfold, pasture</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="place" value="business">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="store"></i></span>
-                    <span><span class="option__name">Business</span> <small>Shop, café, workshop</small></span>
+                    <span><span class="option__name">Business</span></span>
                   </span>
                 </label>
               </div>
@@ -344,71 +302,55 @@
               <div class="options options--three">
                 <label class="option option--small">
                   <input type="checkbox" name="appliances" value="light">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="lightbulb"></i></span><span class="option__name">Indoor lights</span></span>
+                  <span class="option__box"><span class="option__name">Indoor lights</span></span>
                 </label>
                 <label class="option option--small">
                   <input type="checkbox" name="appliances" value="internet">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="wifi"></i></span><span class="option__name">Internet and Wi-Fi</span></span>
+                  <span class="option__box"><span class="option__name">Internet and Wi-Fi</span></span>
                 </label>
                 <label class="option option--small">
                   <input type="checkbox" name="appliances" value="fridge">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="refrigerator"></i></span><span class="option__name">Fridge</span></span>
+                  <span class="option__box"><span class="option__name">Fridge</span></span>
                 </label>
                 <label class="option option--small">
                   <input type="checkbox" name="appliances" value="boiler">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="flame"></i></span><span class="option__name">Heating boiler</span></span>
-                </label>
-                <label class="option option--small" data-places="house apartment dacha farm">
-                  <input type="checkbox" name="appliances" value="tv">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="tv"></i></span><span class="option__name">TV</span></span>
-                </label>
-                <label class="option option--small" data-places="house apartment dacha business">
-                  <input type="checkbox" name="appliances" value="computer">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="monitor"></i></span><span class="option__name">Computer, cash register</span></span>
-                </label>
-                <label class="option option--small" data-places="house dacha farm business">
-                  <input type="checkbox" name="appliances" value="security">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="cctv"></i></span><span class="option__name">Cameras, gate</span></span>
+                  <span class="option__box"><span class="option__name">Heating boiler</span></span>
                 </label>
                 <label class="option option--small" data-places="house apartment dacha">
                   <input type="checkbox" name="appliances" value="washer">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="washing-machine"></i></span><span class="option__name">Washing machine</span></span>
+                  <span class="option__box"><span class="option__name">Washing machine</span></span>
                 </label>
                 <label class="option option--small" data-places="house dacha farm business">
                   <input type="checkbox" name="appliances" value="pump">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="droplets"></i></span><span class="option__name">Well pump</span></span>
+                  <span class="option__box"><span class="option__name">Well pump</span></span>
                 </label>
                 <label class="option option--small" data-places="house apartment dacha business">
                   <input type="checkbox" name="appliances" value="ac">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="air-vent"></i></span><span class="option__name">Air conditioner</span></span>
+                  <span class="option__box"><span class="option__name">Air conditioner</span></span>
                 </label>
                 <label class="option option--small" data-places="house apartment dacha business">
                   <input type="checkbox" name="appliances" value="waterHeater">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="shower-head"></i></span><span class="option__name">Water heater</span></span>
+                  <span class="option__box"><span class="option__name">Water heater</span></span>
                 </label>
                 <label class="option option--small" data-places="house apartment dacha business">
                   <input type="checkbox" name="appliances" value="stove">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="cooking-pot"></i></span><span class="option__name">Electric stove</span></span>
+                  <span class="option__box"><span class="option__name">Electric stove</span></span>
                 </label>
                 <label class="option option--small" data-places="house apartment business">
                   <input type="checkbox" name="appliances" value="heating">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="heater"></i></span><span class="option__name">Electric heating</span></span>
+                  <span class="option__box"><span class="option__name">Electric heating</span></span>
                 </label>
                 <label class="option option--small" data-places="house business">
                   <input type="checkbox" name="appliances" value="ev">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="car-front"></i></span><span class="option__name">Electric car charging</span></span>
+                  <span class="option__box"><span class="option__name">Electric car charging</span></span>
                 </label>
                 <label class="option option--small" data-places="house dacha farm">
                   <input type="checkbox" name="appliances" value="irrigation">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="sprout"></i></span><span class="option__name">Irrigation</span></span>
-                </label>
-                <label class="option option--small" data-places="house dacha farm business">
-                  <input type="checkbox" name="appliances" value="yardLight">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="lamp-wall-down"></i></span><span class="option__name">Yard lighting</span></span>
+                  <span class="option__box"><span class="option__name">Irrigation</span></span>
                 </label>
                 <label class="option option--small" data-places="farm">
                   <input type="checkbox" name="appliances" value="farm">
-                  <span class="option__box"><span class="option__icon"><i data-lucide="milk"></i></span><span class="option__name">Milking machine, incubator</span></span>
+                  <span class="option__box"><span class="option__name">Milking machine, incubator</span></span>
                 </label>
               </div>
             </div>
@@ -421,28 +363,28 @@
                   <input type="radio" name="backup" value="short">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="clock"></i></span>
-                    <span><span class="option__name">A couple of hours</span> <small>Short outages</small></span>
+                    <span><span class="option__name">A couple of hours</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="backup" value="halfday">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="hourglass"></i></span>
-                    <span><span class="option__name">Up to 12 hours</span> <small>Rolling and scheduled blackouts</small></span>
+                    <span><span class="option__name">Up to 12 hours</span></span>
                   </span>
                 </label>
                 <label class="option">
                   <input type="radio" name="backup" value="day">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="calendar-clock"></i></span>
-                    <span><span class="option__name">A day or more</span> <small>Long blackouts</small></span>
+                    <span><span class="option__name">A day or more</span></span>
                   </span>
                 </label>
                 <label class="option" data-places="house dacha farm business">
                   <input type="radio" name="backup" value="offgrid">
                   <span class="option__box">
                     <span class="option__icon"><i data-lucide="mountain-snow"></i></span>
-                    <span><span class="option__name">No grid at all</span> <small>Fully off-grid</small></span>
+                    <span><span class="option__name">No grid at all</span></span>
                   </span>
                 </label>
               </div>
@@ -461,13 +403,10 @@
 
           <!-- Результат. Тексты с {скобками} — шаблоны: скрипт подставляет туда цифры -->
           <div class="quiz__result" hidden>
-            <p class="eyebrow">Your result</p>
             <h3 class="result__title" id="result-title" data-template="Your match: “{name}”">Your package</h3>
 
             <div class="result__grid">
               <div>
-                <ul class="result__chips" id="result-chips"></ul>
-
                 <p class="result__line">
                   <i data-lucide="battery-charging"></i>
                   <span id="result-autonomy"
@@ -518,9 +457,8 @@
       <div class="container">
         <div class="section__head packages__head">
           <div>
-            <p class="eyebrow">Packages</p>
             <h2>Ready-made turnkey systems</h2>
-            <p class="lead">Equipment, delivery, installation, and setup — all in one price. Or take a battery for winter, without panels.</p>
+            <p class="lead">Equipment, delivery, installation, and setup — all in one price.</p>
           </div>
           <!-- Переключатель «Купить / На зиму»: меняет цены в карточках (js/script.js, раздел 3) -->
           <div class="mode" role="group" aria-label="Buy or take for winter">
@@ -531,12 +469,10 @@
 
         <div class="packages">
           <article class="package card" id="pkg-antiblackout" data-name="Anti-Blackout">
-            <div class="package__top">
-              <span class="icon-badge"><i data-lucide="zap-off"></i></span>
-              <span class="package__tier">Basic backup</span>
+            <div class="package__media">
+              <img src="../img/photos/pkg-antiblackout.webp" alt="" width="640" height="320" loading="lazy">
+              <div class="package__title"><h3>Anti-Blackout</h3><p class="package__for">Apartment or small house</p></div>
             </div>
-            <h3>Anti-Blackout</h3>
-            <p class="package__for">Apartment or small house</p>
             <ul class="package__list">
               <li><i data-lucide="check"></i> Boiler, lights, internet</li>
               <li><i data-lucide="check"></i> Fridge, TV</li>
@@ -553,12 +489,10 @@
 
           <article class="package package--popular card" id="pkg-comfort" data-name="Home Comfort">
             <p class="package__badge">Most popular</p>
-            <div class="package__top">
-              <span class="icon-badge"><i data-lucide="house"></i></span>
-              <span class="package__tier">Optimal</span>
+            <div class="package__media">
+              <img src="../img/photos/pkg-comfort.webp" alt="" width="640" height="320" loading="lazy">
+              <div class="package__title"><h3>Home Comfort</h3><p class="package__for">Private house, residential district</p></div>
             </div>
-            <h3>Home Comfort</h3>
-            <p class="package__for">Private house, residential district</p>
             <ul class="package__list">
               <li><i data-lucide="check"></i> All household appliances</li>
               <li><i data-lucide="check"></i> Well pump</li>
@@ -575,12 +509,10 @@
           </article>
 
           <article class="package card" id="pkg-clean" data-name="Clean Home">
-            <div class="package__top">
-              <span class="icon-badge"><i data-lucide="leaf"></i></span>
-              <span class="package__tier">Coal-free</span>
+            <div class="package__media">
+              <img src="../img/photos/pkg-clean.webp" alt="" width="640" height="320" loading="lazy">
+              <div class="package__title"><h3>Clean Home</h3><p class="package__for">Homes from 150 m², moving off coal</p></div>
             </div>
-            <h3>Clean Home</h3>
-            <p class="package__for">Homes from 150 m², moving off coal</p>
             <ul class="package__list">
               <li><i data-lucide="check"></i> Support for electric heating</li>
               <li><i data-lucide="check"></i> EV charging</li>
@@ -597,12 +529,10 @@
           </article>
 
           <article class="package package--buy-only card" id="pkg-farmer" data-name="Farm &amp; Off-Grid">
-            <div class="package__top">
-              <span class="icon-badge"><i data-lucide="tractor"></i></span>
-              <span class="package__tier">Off-grid</span>
+            <div class="package__media">
+              <img src="../img/photos/pkg-farmer.webp" alt="" width="640" height="320" loading="lazy">
+              <div class="package__title"><h3>Farm &amp; Off-Grid</h3><p class="package__for">Farm, sheepfold, retreat</p></div>
             </div>
-            <h3>Farm &amp; Off-Grid</h3>
-            <p class="package__for">Farm, sheepfold, retreat</p>
             <ul class="package__list">
               <li><i data-lucide="check"></i> Full autonomy</li>
               <li><i data-lucide="check"></i> Pumps and irrigation</li>
@@ -626,150 +556,152 @@
 
 
     <!-- ============ 5. ТЕПЛО БЕЗ УГЛЯ ============ -->
-    <section class="section section--gray" id="coal">
+    <section class="section section--photo" id="coal">
+      <img class="section__bg" src="../img/smog-clean.jpg" alt="" width="1200" height="900" loading="lazy">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">No coal</p>
           <h2>Heat without coal or a stove</h2>
-          <p class="lead">The limit is what stops you from switching to electric heating: a heater eats almost all of the 3&nbsp;kW. A system with a battery removes that barrier.</p>
+          <p class="lead">A heater eats almost all of the 3&nbsp;kW limit. A system with a battery removes that barrier.</p>
         </div>
 
         <ul class="smog__points">
           <li>
-            <i data-lucide="flame"></i>
-            <div><h3>Coal</h3><p>Pricier every season. The stove needs tending, and the ash and dirt end up in the yard.</p></div>
+            <div><h3>Coal</h3><p>Pricier every season, with ash and dirt in the yard.</p></div>
           </li>
           <li>
-            <i data-lucide="zap-off"></i>
             <div><h3>Heating from the outlet</h3><p>A 2–3 kW heater takes almost the whole limit. In the evening, the house trips.</p></div>
           </li>
           <li class="smog__solution">
-            <i data-lucide="sun"></i>
             <div><h3>The fix</h3><p>A heat pump or electric boiler + a battery that keeps you within the limit.</p></div>
+            <a class="btn btn--sun btn--big" href="#calc">Estimate your switch from coal</a>
           </li>
         </ul>
-
-        <div class="smog__buttons">
-          <a class="btn btn--sun btn--big" href="#calc"><i data-lucide="calculator"></i> Estimate your switch from coal</a>
-        </div>
       </div>
     </section>
 
+
+    <!-- ============ 5а. ЗАРЯДКА ЭЛЕКТРОМОБИЛЯ ============ -->
+    <!-- Фото с Unsplash (автор — в README). Цена зарядки — как в каталоге -->
+    <section class="section" id="ev">
+      <div class="container">
+        <div class="section__head">
+          <h2>Charge your electric car with sunshine</h2>
+          <p class="lead">Panels charge the car during the day, and in the evening the charger won't trip your home at the 3&nbsp;kW limit.</p>
+        </div>
+
+        <div class="ev">
+          <figure class="ev__media">
+            <img src="../img/photos/ev-home.webp" alt="An electric car charging at home from a wall charger" width="960" height="720" loading="lazy">
+            <figcaption class="ev__stat"><b>100–150 km</b>a day from the sun in summer — with the Home Comfort system</figcaption>
+          </figure>
+
+          <div class="ev__side card">
+            <ul class="ev__points">
+              <li><i data-lucide="sun"></i><div><h3>Daytime — from the sun</h3><p>While the car is parked at home, the panels charge it. 100&nbsp;km takes about 16&nbsp;kWh.</p></div></li>
+              <li><i data-lucide="gauge"></i><div><h3>Your home won't trip</h3><p>The charger draws up to 7&nbsp;kW. At peak hours it lowers its power on its own or waits until 10 p.m.</p></div></li>
+              <li><i data-lucide="plug-zap"></i><div><h3>A plug for your car</h3><p>GB/T for cars from China, Type&nbsp;2 for European and Korean ones.</p></div></li>
+            </ul>
+            <div class="ev__bottom">
+              <p class="ev__price">7&nbsp;kW charger — <b>from 39,000 KGS</b></p>
+              <div class="ev__buttons">
+                <a class="btn btn--sun" href="#calc">Size your system</a>
+                <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to charge an electric car with solar. Which system do I need?">
+                  <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Ask
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ 6. ВЕТРОГЕНЕРАТОР ============ -->
     <section class="section" id="wind">
       <div class="container wind">
         <div class="section__head">
-          <p class="eyebrow">Add-on</p>
           <h2>A wind turbine to back up solar</h2>
-          <p class="lead">Fills the gaps in winter, when panels produce less. Not every site is a fit — an engineer will check.</p>
+          <p class="lead">Helps in winter, when panels produce less. An engineer will check if your site fits.</p>
           <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to know if a wind turbine alongside a solar power system would work on my property.">
             <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Will it work on my site?
           </a>
         </div>
 
         <div class="wind__body">
-          <ul class="wind__pros">
-            <li><i data-lucide="thermometer-snowflake"></i><div><h3>Dense air</h3><p>Up to 15–20% more power in winter at the same wind speed.</p></div></li>
-            <li><i data-lucide="wind"></i><div><h3>Steady winds</h3><p>Winter cyclones bring steady wind.</p></div></li>
-            <li><i data-lucide="sun-snow"></i><div><h3>Backup for solar</h3><p>Works on short days and in snowfall.</p></div></li>
-          </ul>
+          <div class="wind__col wind__col--pros card">
+            <div class="wind__media"><img src="../img/photos/wind.webp" alt="" width="900" height="900" loading="lazy"></div>
+            <div>
+            <h3 class="wind__label">Advantages</h3>
+            <ul class="wind__pros">
+              <li><i data-lucide="thermometer-snowflake"></i><div><h3>Dense air</h3><p>Up to 15–20% more power in winter at the same wind speed.</p></div></li>
+              <li><i data-lucide="wind"></i><div><h3>Steady winds</h3><p>Winter cyclones bring steady wind.</p></div></li>
+              <li><i data-lucide="sun-snow"></i><div><h3>Backup for solar</h3><p>Works on short days and in snowfall.</p></div></li>
+            </ul>
+            </div>
+          </div>
 
-          <details class="wind__cons">
-            <summary>Downsides and how we handle them <i data-lucide="chevron-down"></i></summary>
-            <dl>
+          <div class="wind__col card">
+            <h3 class="wind__label">Downsides and how we handle them</h3>
+            <dl class="wind__cons">
               <div><dt>Ice on the blades</dt><dd>Blade heating, coatings, auto shutdown</dd></div>
               <div><dt>Iced-up sensors</dt><dd>Inspection before and during winter</dd></div>
               <div><dt>No wind</dt><dd>Panels and battery power the home</dd></div>
               <div><dt>Wind over 25 m/s</dt><dd>Controlled shutdown, no damage</dd></div>
             </dl>
-          </details>
+          </div>
         </div>
       </div>
     </section>
 
 
     <!-- ============ 7. КАТАЛОГ (переход на отдельную страницу) ============ -->
-    <section class="section section--gray" id="catalog">
+    <section class="section" id="catalog">
       <div class="container teaser">
-        <div>
-          <p class="eyebrow">Catalog</p>
+        <div class="section__head">
           <h2>Build your own kit</h2>
           <p class="lead">Every product shows what it does for you, not just the specs.</p>
           <a class="btn btn--light" href="catalog.html">Open catalog <i data-lucide="arrow-right"></i></a>
         </div>
         <div class="teaser__list">
           <a class="teaser__item card" href="catalog.html">
-            <span class="icon-badge"><i data-lucide="solar-panel"></i></span>
+            <span class="teaser__media"><img src="../img/photos/p-panel.webp" alt="" width="800" height="500" loading="lazy"></span>
             <b>Solar panels</b>
             <span>Work in winter too</span>
+            <span class="teaser__price">from 9,900 KGS <i data-lucide="arrow-up-right"></i></span>
           </a>
           <a class="teaser__item card" href="catalog.html">
-            <span class="icon-badge"><i data-lucide="cpu"></i></span>
+            <span class="teaser__media"><img src="../img/photos/p-inverter.webp" alt="" width="800" height="500" loading="lazy"></span>
             <b>Inverters</b>
             <span>The system's “brain”</span>
+            <span class="teaser__price">from 79,000 KGS <i data-lucide="arrow-up-right"></i></span>
           </a>
           <a class="teaser__item card" href="catalog.html">
-            <span class="icon-badge"><i data-lucide="battery-full"></i></span>
+            <span class="teaser__media"><img src="../img/photos/p-battery.webp" alt="" width="800" height="500" loading="lazy"></span>
             <b>Batteries</b>
             <span>Power through the night</span>
+            <span class="teaser__price">from 89,000 KGS <i data-lucide="arrow-up-right"></i></span>
           </a>
           <a class="teaser__item card" href="catalog.html">
-            <span class="icon-badge"><i data-lucide="thermometer-sun"></i></span>
+            <span class="teaser__media"><img src="../img/photos/p-heatpump.webp" alt="" width="800" height="500" loading="lazy"></span>
             <b>Heat pumps</b>
             <span>Heat without coal</span>
+            <span class="teaser__price">from 390,000 KGS <i data-lucide="arrow-up-right"></i></span>
           </a>
         </div>
-      </div>
-    </section>
-
-
-    <!-- ============ 8. КАК СТРОИТСЯ РАБОТА ============ -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section__head section__head--center">
-          <p class="eyebrow">How we work</p>
-          <h2>From request to power in 4 steps</h2>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <span class="steps__number">1</span>
-            <h3>Request</h3>
-            <p>Send roof photos and your appliance list on WhatsApp.</p>
-          </li>
-          <li>
-            <span class="steps__number">2</span>
-            <h3>Engineer visit <span class="steps__free">Free</span></h3>
-            <p>Measurements, electrical panel and roof check.</p>
-          </li>
-          <li>
-            <span class="steps__number">3</span>
-            <h3>Contract</h3>
-            <p>A fixed price in KGS.</p>
-          </li>
-          <li>
-            <span class="steps__number">4</span>
-            <h3>Installed in 1–3 days</h3>
-            <p>Startup and an app on your phone.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
 
     <!-- ============ 9. ВОПРОСЫ (FAQ) ============ -->
     <!-- <details> открывается и закрывается сам, без JavaScript -->
-    <section class="section section--gray" id="faq">
+    <section class="section" id="faq">
       <div class="container faq">
         <div class="section__head">
-          <p class="eyebrow">FAQ</p>
           <h2>Frequently asked questions</h2>
           <p class="lead">Didn't find your answer? <a href="#" target="_blank" rel="noopener" data-wa="Hello! I have a question about a solar power system.">Ask on WhatsApp</a></p>
         </div>
 
         <div class="faq__list">
-          <details open>
+          <details>
             <summary>Winters are cloudy and snowy — will the system still work?</summary>
             <p>Yes. Panels run on light, not heat: on a cloudy day they produce 20–30%, and on a frosty, sunny day even more than in summer.</p>
           </details>
@@ -795,7 +727,7 @@
           </details>
           <details>
             <summary>What warranty do I get?</summary>
-            <p>Installation — 2 years from Kün Solar. Panels — 12 years on the product and 25 years on power output; inverter and battery — 5 years each. All terms are written into the contract.</p>
+            <p>Installation — 2 years from Kun Solar. Panels — 12 years on the product and 25 years on power output; inverter and battery — 5 years each. All terms are written into the contract.</p>
           </details>
           <details>
             <summary>Can I pay with a loan or in installments?</summary>
@@ -806,8 +738,45 @@
     </section>
 
 
+    <!-- ============ 8. КАК СТРОИТСЯ РАБОТА ============ -->
+    <section class="section section--tail" id="process">
+      <div class="container">
+        <div class="section__head">
+          <h2>From request to power in 4 steps</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <img class="steps__photo" src="../img/photos/step-request.webp" alt="" width="720" height="480" loading="lazy">
+            <span class="steps__number">1</span>
+            <h3>Request</h3>
+            <p>Send roof photos and your appliance list on WhatsApp.</p>
+          </li>
+          <li>
+            <img class="steps__photo" src="../img/photos/step-visit.webp" alt="" width="720" height="480" loading="lazy">
+            <span class="steps__number">2</span>
+            <h3>Engineer visit <span class="steps__free">Free</span></h3>
+            <p>Measurements, electrical panel and roof check.</p>
+          </li>
+          <li>
+            <img class="steps__photo" src="../img/photos/step-contract.webp" alt="" width="720" height="480" loading="lazy">
+            <span class="steps__number">3</span>
+            <h3>Contract</h3>
+            <p>A fixed price in KGS.</p>
+          </li>
+          <li>
+            <img class="steps__photo" src="../img/photos/step-install.webp" alt="" width="720" height="480" loading="lazy">
+            <span class="steps__number">4</span>
+            <h3>Installed in 1–3 days</h3>
+            <p>Startup and an app on your phone.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
     <!-- ============ ПРИЗЫВ В КОНЦЕ ============ -->
-    <section class="section final">
+    <section class="section section--tail final">
       <div class="container">
         <div class="final__box">
           <div>
@@ -815,7 +784,7 @@
             <p>No calls, no pushy sales.</p>
           </div>
           <div class="final__buttons">
-            <a class="btn btn--sun btn--big" href="#calc"><i data-lucide="calculator"></i> Size your system</a>
+            <a class="btn btn--sun btn--big" href="#calc">Size your system</a>
             <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
               <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Message on WhatsApp
             </a>
@@ -832,8 +801,8 @@
     <div class="container footer__grid">
       <div>
         <a class="logo logo--light" href="index.html">
-          <img src="../img/logo.svg" alt="" width="36" height="36">
-          <span>Kün Solar</span>
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+          <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
         </a>
         <p class="footer__text">Turnkey solar power systems in Bishkek, the Chuy Region, and across Kyrgyzstan.</p>
         <p class="footer__small">Prices are estimates. The final price is fixed in the contract after an engineer's visit.</p>
@@ -846,6 +815,7 @@
           <li><a href="#calc">Calculator</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#coal">No coal</a></li>
+          <li><a href="#ev">EV charging</a></li>
           <li><a href="catalog.html">Catalog</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -864,7 +834,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <span>© 2026 Kün Solar</span>
+      <span>© 2026 Kun Solar</span>
       <span class="footer__langs">
         <a href="../index.html" lang="ru" hreflang="ru">Русский</a>
         <a href="../ky/index.html" lang="ky" hreflang="ky">Кыргызча</a>
@@ -874,7 +844,7 @@
 
   <!-- Панель внизу экрана (на телефоне) -->
   <div class="mobile-bar">
-    <a class="btn btn--sun" href="#calc"><i data-lucide="calculator"></i> Calculate</a>
+    <a class="btn btn--sun" href="#calc">Calculate</a>
     <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
       <img src="../img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
     </a>
