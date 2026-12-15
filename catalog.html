@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Каталог оборудования простыми словами — Kün Solar</title>
+  <title>Каталог оборудования простыми словами — Kun Solar</title>
   <meta name="description" content="Солнечные панели, гибридные инверторы, аккумуляторы LiFePO4, тепловые насосы — что каждое устройство дает вам. Цены в сомах.">
 
-  <meta property="og:title" content="Каталог оборудования простыми словами — Kün Solar">
+  <meta property="og:title" content="Каталог оборудования простыми словами — Kun Solar">
   <meta property="og:description" content="Панели, инверторы, аккумуляторы и тепловые насосы — что каждое устройство дает вам. Цены в сомах.">
-  <meta property="og:image" content="img/og-ru.png">
+  <meta property="og:image" content="https://solar-kg.vercel.app/img/og-ru.jpg">
 
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="ru" href="catalog.html">
   <link rel="alternate" hreflang="ky" href="ky/catalog.html">
   <link rel="alternate" hreflang="en" href="en/catalog.html">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e2f4eb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04140e">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f10">
 
   <script>try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/google-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,15 +28,14 @@
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="index.html">
-        <img src="img/logo.svg" alt="" width="36" height="36">
-        <span>Kün Solar</span>
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+        <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
       </a>
 
       <nav class="nav">
-        <a href="index.html#limit">Лимит 3 кВт</a>
         <a href="index.html#winter">На зиму</a>
-        <a href="index.html#calc">Расчет</a>
         <a href="index.html#packages">Пакеты</a>
+        <a href="index.html#ev">Электромобиль</a>
         <a class="nav__active" href="catalog.html">Каталог</a>
         <a href="index.html#faq">Вопросы</a>
         <a class="btn btn--wa nav__mobile" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
@@ -65,7 +66,6 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">Каталог</p>
         <h1>Оборудование простыми словами</h1>
         <p class="lead">Что каждое устройство дает вам. Характеристики — мелким шрифтом для специалистов.</p>
       </div>
@@ -87,6 +87,7 @@
         <div class="products">
 
           <article class="product card" data-tags="outages coal farm savings">
+            <img class="product__photo" src="img/photos/p-panel.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="solar-panel"></i></span> Солнечная панель</div>
             <h2>Собирает энергию даже зимой</h2>
             <ul>
@@ -103,6 +104,7 @@
           </article>
 
           <article class="product card" data-tags="outages savings">
+            <img class="product__photo" src="img/photos/p-inverter.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Гибридный инвертор</div>
             <h2>«Мозг» станции: сам выбирает источник</h2>
             <ul>
@@ -119,6 +121,7 @@
           </article>
 
           <article class="product card" data-tags="coal savings">
+            <img class="product__photo" src="img/photos/p-inverter3.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="cpu"></i></span> Гибридный инвертор</div>
             <h2>Для больших домов с электроотоплением</h2>
             <ul>
@@ -135,6 +138,7 @@
           </article>
 
           <article class="product card" data-tags="outages farm">
+            <img class="product__photo" src="img/photos/p-battery.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="battery-full"></i></span> Аккумулятор</div>
             <h2>Запас света на ночь и отключения</h2>
             <ul>
@@ -151,6 +155,7 @@
           </article>
 
           <article class="product card" data-tags="outages farm">
+            <img class="product__photo" src="img/photos/p-battery-rack.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="server"></i></span> Аккумулятор</div>
             <h2>Сутки без сети для всего дома</h2>
             <ul>
@@ -167,6 +172,7 @@
           </article>
 
           <article class="product card" data-tags="coal">
+            <img class="product__photo" src="img/photos/p-heatpump.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="thermometer-sun"></i></span> Тепловой насос</div>
             <h2>Тепло из уличного воздуха вместо угля</h2>
             <ul>
@@ -183,6 +189,7 @@
           </article>
 
           <article class="product card" data-tags="coal">
+            <img class="product__photo" src="img/photos/p-boiler.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="flame"></i></span> Гибридный котел</div>
             <h2>Греет от солнца днем, от сети ночью</h2>
             <ul>
@@ -199,6 +206,7 @@
           </article>
 
           <article class="product card" data-tags="savings">
+            <img class="product__photo" src="img/photos/p-meter.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="gauge"></i></span> Двунаправленный счетчик</div>
             <h2>Учет энергии в обе стороны</h2>
             <ul>
@@ -215,6 +223,7 @@
           </article>
 
           <article class="product card" data-tags="savings">
+            <img class="product__photo" src="img/photos/p-ev-charger.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="plug-zap"></i></span> Зарядка электромобиля</div>
             <h2>Заряжайте машину от солнца</h2>
             <ul>
@@ -231,6 +240,7 @@
           </article>
 
           <article class="product card" data-tags="farm">
+            <img class="product__photo" src="img/photos/p-pump.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="droplets"></i></span> Солнечный насос</div>
             <h2>Вода для скота и полива без проводов</h2>
             <ul>
@@ -247,6 +257,7 @@
           </article>
 
           <article class="product card" data-tags="outages coal farm savings">
+            <img class="product__photo" src="img/photos/p-mount.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="wrench"></i></span> Крепления</div>
             <h2>Держат панели на ветру и под снегом</h2>
             <ul>
@@ -263,6 +274,7 @@
           </article>
 
           <article class="product card" data-tags="outages savings">
+            <img class="product__photo" src="img/photos/p-app.webp" alt="" width="800" height="500" loading="lazy">
             <div class="product__top"><span class="icon-badge"><i data-lucide="smartphone"></i></span> Мониторинг</div>
             <h2>Вся станция — в телефоне</h2>
             <ul>
@@ -285,7 +297,7 @@
             <h2>Не хотите собирать сами?</h2>
             <p>Готовый пакет: всё совместимо, цена под ключ.</p>
           </div>
-          <a class="btn btn--sun" href="index.html#packages">Смотреть пакеты <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--sun" href="index.html#packages">Смотреть пакеты</a>
         </div>
 
         <p class="catalog-note">Цены ориентировочные. Точную стоимость фиксируем в договоре после выезда инженера.</p>
@@ -299,8 +311,8 @@
     <div class="container footer__grid">
       <div>
         <a class="logo logo--light" href="index.html">
-          <img src="img/logo.svg" alt="" width="36" height="36">
-          <span>Kün Solar</span>
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path class="logo__rays" d="M18 11.9V9.3M22.47 13.35 24 11.25M13.53 13.35 12 11.25M25.23 17.15l2.47-.8M10.77 17.15l-2.47-.8"/><circle class="logo__sun" cx="18" cy="19.5" r="5"/><path class="logo__panel" d="M11 22h14l4.5 7.5h-23Z"/><path class="logo__cells" d="M8.75 25.75h18.5M15.67 22l-1.5 7.5M20.33 22l1.5 7.5"/></svg></span>
+          <span class="logo__word"><b>Kun</b> <span>Solar</span></span>
         </a>
         <p class="footer__text">Солнечные станции под ключ: Бишкек, Чуйская область и регионы Кыргызстана.</p>
         <p class="footer__small">Цены ориентировочные. Точную стоимость фиксируем в договоре после выезда инженера.</p>
@@ -313,6 +325,7 @@
           <li><a href="index.html#calc">Расчет</a></li>
           <li><a href="index.html#packages">Пакеты</a></li>
           <li><a href="index.html#coal">Без угля</a></li>
+          <li><a href="index.html#ev">Электромобиль</a></li>
           <li><a href="catalog.html">Каталог</a></li>
           <li><a href="index.html#faq">Вопросы</a></li>
         </ul>
@@ -331,7 +344,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <span>© 2026 Kün Solar</span>
+      <span>© 2026 Kun Solar</span>
       <span class="footer__langs">
         <a href="ky/catalog.html" lang="ky" hreflang="ky">Кыргызча</a>
         <a href="en/catalog.html" lang="en" hreflang="en">English</a>
@@ -340,7 +353,7 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn--sun" href="index.html#calc"><i data-lucide="calculator"></i> Расчет</a>
+    <a class="btn btn--sun" href="index.html#calc">Расчет</a>
     <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу подобрать солнечную станцию.">
       <img src="img/whatsapp.svg" alt="" width="20" height="20"> WhatsApp
     </a>
