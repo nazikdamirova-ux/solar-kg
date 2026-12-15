@@ -178,7 +178,7 @@
                     <p class="sim__price" id="sim-price"></p>
                     <a class="sim__rent" id="sim-rent" href="#winter" hidden></a>
                   </div>
-                  <a class="btn btn--wa" id="sim-wa" href="#" target="_blank" rel="noopener"><img src="../img/whatsapp.svg" alt="" width="20" height="20"> Get an estimate</a>
+                  <button class="btn btn--sun" id="sim-lead" type="button" data-lead="sim">Get an estimate</button>
                 </div>
               </div>
             </div>
@@ -227,9 +227,7 @@
 
             <div class="winter__buttons">
               <a class="btn btn--sun btn--big" href="#packages" data-show-mode="winter">Winter prices</a>
-              <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like a battery for winter.">
-                <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Get one for winter
-              </a>
+              <button class="btn btn--wa btn--big" type="button" data-lead="winter" data-wa="Hello! I'd like a battery for winter.">Get one for winter</button>
             </div>
           </div>
         </div>
@@ -434,10 +432,7 @@
                 <p class="result__label">Turnkey estimate</p>
                 <p class="result__price" id="result-price" data-template="{price} KGS"></p>
                 <p class="result__monthly" id="result-monthly" data-template="or {monthly} KGS/mo on a {months}-month plan"></p>
-                <a class="btn btn--wa btn--big btn--wide" id="result-wa" href="#" target="_blank" rel="noopener"
-                   data-intro="Hello! I sized a system on your website and would like an exact quote.">
-                  <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Get a quote on WhatsApp
-                </a>
+                <button class="btn btn--sun btn--big btn--wide" id="result-lead" type="button" data-lead="quiz" data-intro="Hello! I sized a system on your website and would like an exact quote.">Get an exact quote</button>
                 <p class="result__links">
                   <a id="result-package-link" href="#packages">View package</a>
                   <button class="link-button" id="result-restart" type="button">Start over</button>
@@ -481,9 +476,7 @@
               <p class="package__price" data-package="antiblackout" data-template="from {price} KGS" data-winter-template="{rent} KGS/mo"></p>
               <p class="package__monthly" data-package="antiblackout" data-template="or {monthly} KGS/mo" data-winter-template="for winter, no purchase"></p>
               <p class="package__inside" data-package="antiblackout" data-template="{inverter} kW inverter · {battery} kWh battery · {panels} panels" data-winter-template="{inverter} kW inverter · {battery} kWh battery · no panels"></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello, I'm interested in the “Anti-Blackout” package." data-wa-winter="Hello, I'd like the “Anti-Blackout” package for winter, without panels.">
-                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Choose
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="antiblackout" data-wa="Hello, I'm interested in the “Anti-Blackout” package." data-wa-winter="Hello, I'd like the “Anti-Blackout” package for winter, without panels.">Choose</button>
             </div>
           </article>
 
@@ -502,9 +495,7 @@
               <p class="package__price" data-package="comfort" data-template="from {price} KGS" data-winter-template="{rent} KGS/mo"></p>
               <p class="package__monthly" data-package="comfort" data-template="or {monthly} KGS/mo" data-winter-template="for winter, no purchase"></p>
               <p class="package__inside" data-package="comfort" data-template="{inverter} kW inverter · {battery} kWh battery · {panels} panels" data-winter-template="{inverter} kW inverter · {battery} kWh battery · no panels"></p>
-              <a class="btn btn--wa btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello, I'm interested in the “Home Comfort” package." data-wa-winter="Hello, I'd like the “Home Comfort” package for winter, without panels.">
-                <img src="../img/whatsapp.svg" alt="" width="20" height="20"> Choose
-              </a>
+              <button class="btn btn--sun btn--wide" type="button" data-lead="pkg" data-lead-package="comfort" data-wa="Hello, I'm interested in the “Home Comfort” package." data-wa-winter="Hello, I'd like the “Home Comfort” package for winter, without panels.">Choose</button>
             </div>
           </article>
 
@@ -522,9 +513,7 @@
               <p class="package__price" data-package="clean" data-template="from {price} KGS" data-winter-template="{rent} KGS/mo"></p>
               <p class="package__monthly" data-package="clean" data-template="or {monthly} KGS/mo" data-winter-template="for winter, no purchase"></p>
               <p class="package__inside" data-package="clean" data-template="{inverter} kW inverter · {battery} kWh battery · {panels} panels" data-winter-template="{inverter} kW inverter · {battery} kWh battery · no panels"></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello, I'm interested in the “Clean Home” package." data-wa-winter="Hello, I'd like the “Clean Home” package for winter, without panels.">
-                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Choose
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="clean" data-wa="Hello, I'm interested in the “Clean Home” package." data-wa-winter="Hello, I'd like the “Clean Home” package for winter, without panels.">Choose</button>
             </div>
           </article>
 
@@ -542,9 +531,7 @@
               <p class="package__price" data-package="farmer" data-template="from {price} KGS" data-winter-template="Purchase only"></p>
               <p class="package__monthly" data-package="farmer" data-template="or {monthly} KGS/mo" data-winter-template="off-grid needs panels"></p>
               <p class="package__inside" data-package="farmer" data-template="{inverter} kW inverter · {battery} kWh battery · {panels} panels"></p>
-              <a class="btn btn--light btn--wide" href="#" target="_blank" rel="noopener" data-wa="Hello, I'm interested in the “Farm &amp; Off-Grid” package.">
-                <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Choose
-              </a>
+              <button class="btn btn--light btn--wide" type="button" data-lead="pkg" data-lead-package="farmer" data-wa="Hello, I'm interested in the “Farm &amp; Off-Grid” package.">Choose</button>
             </div>
           </article>
         </div>
@@ -605,9 +592,7 @@
               <p class="ev__price">7&nbsp;kW charger — <b>from 39,000 KGS</b></p>
               <div class="ev__buttons">
                 <a class="btn btn--sun" href="#calc">Size your system</a>
-                <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to charge an electric car with solar. Which system do I need?">
-                  <img src="../img/whatsapp-green.svg" alt="" width="20" height="20"> Ask
-                </a>
+                <button class="btn btn--light" type="button" data-lead="ev" data-wa="Hello! I'd like to charge an electric car with solar. Which system do I need?">Ask</button>
               </div>
             </div>
           </div>
@@ -781,10 +766,10 @@
         <div class="final__box">
           <div>
             <h2>Tell us what needs to run — we'll handle the rest</h2>
-            <p>No calls, no pushy sales.</p>
+            <p>An engineer will call you back within a day. No pushy sales.</p>
           </div>
           <div class="final__buttons">
-            <a class="btn btn--sun btn--big" href="#calc">Size your system</a>
+            <button class="btn btn--sun btn--big" type="button" data-lead="final">Request a call back</button>
             <a class="btn btn--wa btn--big" href="#" target="_blank" rel="noopener" data-wa="Hello! I'd like to choose a solar power system.">
               <img src="../img/whatsapp.svg" alt="" width="22" height="22"> Message on WhatsApp
             </a>
@@ -856,5 +841,7 @@
   <!-- Сначала цифры, потом скрипты, которые их используют -->
   <script src="../js/data.js"></script>
   <script src="../js/script.js"></script>
+  <!-- Форма заявки: окно и отправка на сервер /api/leads -->
+  <script type="module" src="../js/lead.js"></script>
 </body>
 </html>
