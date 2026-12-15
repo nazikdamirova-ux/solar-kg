@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+  <!-- Блок «Смог», картинка «после»: ясное небо, панели на крышах, тепловые насосы вместо угля. Размер 800 × 420 -->
+  <!-- Градиенты: небо, солнечные панели, свечение солнца -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86cbff"/>
+      <stop offset="1" stop-color="#eaf7ff"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3567d6"/>
+      <stop offset="1" stop-color="#173f93"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Ясное небо -->
+  <rect width="800" height="420" fill="url(#sky)"/>
+  <g>
+    <!-- Солнце -->
+    <circle cx="640" cy="88" r="80" fill="url(#glow)"/>
+    <circle cx="640" cy="88" r="32" fill="#ffc233"/>
+  </g>
+  <!-- Горы со снежными вершинами -->
+  <g opacity="1">
+    <path d="M0 232 90 150l60 35 90-85 80 75 70-45 80 60 90-85 90 70 70-35 80 30v140H0Z" fill="#7ea8c4"/>
+    <g fill="#ffffff">
+      <path d="m240 100-22 26 13-3 9 10 11-12 12 5Z"/>
+      <path d="m560 105-22 26 13-4 10 10 10-11 12 5Z"/>
+      <path d="m390 130-15 18 10-3 7 7 9-9Z"/>
+    </g>
+  </g>
+  <!-- Многоэтажки -->
+  <rect x="300" y="172" width="74" height="150" fill="#dbe6ed"/>
+  <rect x="520" y="150" width="60" height="172" fill="#dbe6ed"/>
+  <rect x="592" y="198" width="48" height="124" fill="#dbe6ed"/>
+  <rect x="308" y="182" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="182" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="182" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="182" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="200" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="200" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="200" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="200" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="218" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="218" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="218" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="218" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="236" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="236" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="236" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="236" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="254" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="254" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="254" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="254" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="272" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="272" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="272" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="272" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="308" y="290" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="322" y="290" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="336" y="290" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="350" y="290" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="160" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="160" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="160" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="178" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="178" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="178" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="196" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="196" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="196" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="214" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="214" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="214" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="232" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="232" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="232" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="250" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="250" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="250" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="268" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="268" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="268" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="528" y="286" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="542" y="286" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="556" y="286" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="600" y="208" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="614" y="208" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="600" y="226" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="614" y="226" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="600" y="244" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="614" y="244" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="600" y="262" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="614" y="262" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="600" y="280" width="8" height="10" fill="#a8c5d8"/>
+  <rect x="614" y="280" width="8" height="10" fill="#a8c5d8"/>
+  <!-- Трубы ТЭЦ -->
+  <rect x="702" y="118" width="14" height="204" fill="#c3ced6"/>
+  <rect x="730" y="128" width="14" height="194" fill="#c3ced6"/>
+  <!-- Земля -->
+  <rect y="300" width="800" height="120" fill="#e4eff5"/>
+  <!-- Ели -->
+  <g fill="#2f7d55">
+    <path d="M18 372 40 300l22 72Z"/>
+    <path d="M200 372l16-52 16 52Z"/>
+    <path d="M384 372l18-60 18 60Z"/>
+    <path d="M770 372l18-62 18 62Z"/>
+  </g>
+  <!-- Частные дома -->
+  <g>
+    <rect x="40" y="308" width="150" height="64" fill="#fffaf2"/>
+    <path d="M30 312 62 270h106l32 42Z" fill="#3d5568"/>
+    <rect x="58" y="324" width="34" height="28" rx="3" fill="#ffe7a3"/>
+    <rect x="144" y="330" width="24" height="42" rx="3" fill="#0a7a56"/>
+  </g>
+  <g>
+    <rect x="232" y="308" width="140" height="64" fill="#fffaf2"/>
+    <path d="M222 312 254 270h96l32 42Z" fill="#3d5568"/>
+    <rect x="250" y="324" width="34" height="28" rx="3" fill="#ffe7a3"/>
+    <rect x="326" y="330" width="24" height="42" rx="3" fill="#0a7a56"/>
+  </g>
+  <g>
+    <rect x="424" y="308" width="150" height="64" fill="#fffaf2"/>
+    <path d="M414 312 446 270h106l32 42Z" fill="#3d5568"/>
+    <rect x="442" y="324" width="34" height="28" rx="3" fill="#ffe7a3"/>
+    <rect x="528" y="330" width="24" height="42" rx="3" fill="#0a7a56"/>
+  </g>
+  <g>
+    <rect x="612" y="308" width="150" height="64" fill="#fffaf2"/>
+    <path d="M602 312 634 270h106l32 42Z" fill="#3d5568"/>
+    <rect x="630" y="324" width="34" height="28" rx="3" fill="#ffe7a3"/>
+    <rect x="716" y="330" width="24" height="42" rx="3" fill="#0a7a56"/>
+  </g>
+  <g>
+    <!-- Солнечные панели на крышах (по 4 на каждом доме) -->
+    <polygon points="65.9,278 88.2,278 78.3,304 46.1,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="91.2,278 113.5,278 113.5,304 81.3,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="116.5,278 138.8,278 148.7,304 116.5,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="141.8,278 164.1,278 183.9,304 151.7,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="257.9,278 277.7,278 267.8,304 238.1,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="280.7,278 300.5,278 300.5,304 270.8,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="303.5,278 323.3,278 333.2,304 303.5,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="326.3,278 346.1,278 365.9,304 336.2,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="449.9,278 472.2,278 462.3,304 430.1,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="475.2,278 497.5,278 497.5,304 465.3,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="500.5,278 522.8,278 532.7,304 500.5,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="525.8,278 548.1,278 567.9,304 535.7,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="637.9,278 660.2,278 650.3,304 618.1,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="663.2,278 685.5,278 685.5,304 653.3,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="688.5,278 710.8,278 720.7,304 688.5,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <polygon points="713.8,278 736.1,278 755.9,304 723.7,304" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.5"/>
+    <g>
+      <!-- Тепловые насосы у домов — вместо угля -->
+      <rect x="200" y="346" width="30" height="26" rx="3" fill="#eef3f6" stroke="#c9d6dd" stroke-width="2"/>
+      <circle cx="212" cy="359" r="7" fill="none" stroke="#9fb3bf" stroke-width="2"/>
+    </g>
+    <g>
+      <rect x="584" y="346" width="30" height="26" rx="3" fill="#eef3f6" stroke="#c9d6dd" stroke-width="2"/>
+      <circle cx="596" cy="359" r="7" fill="none" stroke="#9fb3bf" stroke-width="2"/>
+    </g>
+  </g>
+  <!-- Снег на переднем плане -->
+  <path d="M0 372h800v48H0Z" fill="#f5fafd"/>
+  <g fill="#dbe9f2">
+    <ellipse cx="160" cy="398" rx="60" ry="5"/>
+    <ellipse cx="520" cy="404" rx="80" ry="6"/>
+  </g>
+</svg>

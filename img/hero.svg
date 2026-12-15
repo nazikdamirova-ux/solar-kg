@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480">
+  <!-- Иллюстрация первого экрана: дом с солнечными панелями у гор Ала-Тоо. Размер 600 × 480 -->
+  <style>
+    /* Энергия «бежит» от панелей к аккумулятору, солнце слегка пульсирует */
+    .flow { animation: flow 1.2s linear infinite; }
+    .sun { transform-origin: 470px 92px; animation: sun 6s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -24; } }
+    @keyframes sun { 50% { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .flow, .sun { animation: none; } }
+  </style>
+  <!-- Градиенты: небо, свечение солнца, панели. frame — скругленная рамка картинки -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe6ff"/>
+      <stop offset="1" stop-color="#effaf5"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3567d6"/>
+      <stop offset="1" stop-color="#173f93"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="600" height="480" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <!-- Небо -->
+    <rect width="600" height="480" fill="url(#sky)"/>
+    <!-- Солнце -->
+    <circle cx="470" cy="92" r="96" fill="url(#glow)"/>
+    <circle class="sun" cx="470" cy="92" r="40" fill="#ffc233"/>
+    <!-- Облако -->
+    <g fill="#fff" opacity="0.85">
+      <circle cx="110" cy="96" r="20"/>
+      <circle cx="136" cy="86" r="26"/>
+      <circle cx="166" cy="98" r="18"/>
+      <rect x="92" y="96" width="92" height="20" rx="10"/>
+    </g>
+    <!-- Горы Ала-Тоо -->
+    <path d="M0 250 60 190l45 25 70-87 63 68 54-36 60 54 76-78 70 68 54-36 48 28v124H0Z" fill="#a9c9dc"/>
+    <!-- Снег на вершинах -->
+    <g fill="#fff">
+      <path d="m175 128-19 24 12-3 8 9 10-11 11 5Z"/>
+      <path d="m428 136-20 24 12-4 9 9 10-11 11 5Z"/>
+      <path d="m292 160-13 16 10-3 7 6 9-8Z"/>
+    </g>
+    <!-- Холмы -->
+    <path d="M0 300c120-40 220-20 320-32s180 8 280-6v218H0Z" fill="#cdebd9"/>
+    <!-- Тополя -->
+    <g>
+      <rect x="57" y="300" width="6" height="96" fill="#6b4f3a"/>
+      <ellipse cx="60" cy="282" rx="17" ry="64" fill="#3d9a62"/>
+      <ellipse cx="64" cy="276" rx="9" ry="50" fill="#4fb377"/>
+      <rect x="89" y="318" width="5" height="80" fill="#6b4f3a"/>
+      <ellipse cx="91" cy="302" rx="13" ry="50" fill="#47a86d"/>
+      <rect x="555" y="306" width="6" height="92" fill="#6b4f3a"/>
+      <ellipse cx="558" cy="288" rx="16" ry="60" fill="#3d9a62"/>
+      <ellipse cx="562" cy="282" rx="8" ry="46" fill="#4fb377"/>
+    </g>
+    <!-- Дом -->
+    <rect x="180" y="288" width="290" height="112" fill="#fffaf2"/>
+    <rect x="180" y="392" width="290" height="10" fill="#ece3d3"/>
+    <!-- Крыша -->
+    <path d="M160 292 215 212h220l55 80Z" fill="#34495e"/>
+    <path d="M160 292h330" stroke="#22313f" stroke-width="6" stroke-linecap="round"/>
+    <g>
+      <!-- Солнечные панели на крыше (2 ряда по 5) -->
+      <polygon points="224.1,222 261.3,222 249.7,250 204.9,250" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="265.3,222 302.4,222 298.6,250 253.7,250" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="306.4,222 343.6,222 347.4,250 302.6,250" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="347.6,222 384.7,222 396.3,250 351.4,250" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="388.7,222 425.9,222 445.1,250 400.3,250" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="202.1,254 248.1,254 236.5,282 182.9,282" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="252.1,254 298.0,254 294.2,282 240.5,282" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="302.0,254 348.0,254 351.8,282 298.2,282" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="352.0,254 397.9,254 409.5,282 355.8,282" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+      <polygon points="401.9,254 447.9,254 467.1,282 413.5,282" fill="url(#panel)" stroke="#9cc0ff" stroke-opacity="0.55"/>
+    </g>
+    <!-- Блик на панелях -->
+    <path d="M236 226h28M236 236h20" stroke="#fff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <!-- Окна со светом и дверь -->
+    <g>
+      <rect x="206" y="316" width="64" height="52" rx="6" fill="#ffe9a8" stroke="#e7dccb" stroke-width="4"/>
+      <path d="M238 318v48M208 342h60" stroke="#e7dccb" stroke-width="3"/>
+      <rect x="380" y="316" width="64" height="52" rx="6" fill="#ffe9a8" stroke="#e7dccb" stroke-width="4"/>
+      <path d="M412 318v48M382 342h60" stroke="#e7dccb" stroke-width="3"/>
+      <rect x="298" y="326" width="54" height="74" rx="6" fill="#0a7a56"/>
+      <circle cx="341" cy="365" r="3.5" fill="#ffc233"/>
+    </g>
+    <!-- Тепловой насос -->
+    <g>
+      <rect x="114" y="350" width="58" height="48" rx="6" fill="#eef3f6" stroke="#c9d6dd" stroke-width="2"/>
+      <circle cx="137" cy="374" r="15" fill="none" stroke="#9fb3bf" stroke-width="3"/>
+      <path d="M137 362v24M125 374h24" stroke="#9fb3bf" stroke-width="3" stroke-linecap="round"/>
+      <rect x="157" y="360" width="8" height="28" rx="2" fill="#d6e1e7"/>
+    </g>
+    <!-- Аккумулятор -->
+    <g>
+      <rect x="486" y="334" width="44" height="66" rx="9" fill="#0b5a42"/>
+      <rect x="497" y="346" width="22" height="9" rx="2" fill="#7cf2b5"/>
+      <rect x="497" y="359" width="22" height="9" rx="2" fill="#7cf2b5"/>
+      <rect x="497" y="372" width="22" height="9" rx="2" fill="#7cf2b5"/>
+      <rect x="497" y="385" width="22" height="9" rx="2" fill="#7cf2b5" opacity="0.45"/>
+    </g>
+    <!-- Поток энергии от панелей к аккумулятору -->
+    <path class="flow" d="M478 286c18 10 30 24 30 46" fill="none" stroke="#ffb41f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <!-- Передний план -->
+    <path d="M0 398c160-14 420-10 600 0v82H0Z" fill="#a8dcbf"/>
+    <path d="M0 432c200-16 400-10 600-4v52H0Z" fill="#94d1af"/>
+  </g>
+</svg>
