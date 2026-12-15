@@ -13,7 +13,7 @@
    9. Переключатель темы
    10. Шапка при прокрутке
    11. Плавное появление блоков
-   12. Ползунок «смог / чистый воздух»
+   12. Плавная прокрутка колесом мыши
    ========================================================= */
 
 /* ---------- 1. Помощники ---------- */
@@ -99,9 +99,40 @@ document.querySelectorAll('[data-winter-package]').forEach((element) => {
   if (!section) return;
   const buttons = section.querySelectorAll('.mode button');
 
+  // Белая «таблетка», которая переезжает под выбранную кнопку (css/style.css, .mode__thumb)
+  const modeBox = section.querySelector('.mode');
+  let thumb = null;
+  function placeThumb() {
+    const active = modeBox.querySelector('[aria-pressed="true"]');
+    if (!thumb || !active) return;
+    thumb.style.width = active.offsetWidth + 'px';
+    thumb.style.height = active.offsetHeight + 'px';
+    thumb.style.transform = 'translate(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px)';
+  }
+  if (modeBox) {
+    thumb = document.createElement('span');
+    thumb.className = 'mode__thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    modeBox.prepend(thumb);
+    thumb.style.transition = 'none'; // первая расстановка — без анимации
+    placeThumb();
+    modeBox.classList.add('has-thumb');
+    void thumb.offsetWidth;
+    thumb.style.transition = '';
+    // Ширина кнопок меняется с размером окна и шрифтом — пересчитываем
+    if ('ResizeObserver' in window) new ResizeObserver(placeThumb).observe(modeBox);
+  }
+
   function setMode(mode) {
+    if (section.dataset.mode !== mode) {
+      // Короткая смена цен с легким размытием (css/style.css, раздел 10)
+      section.classList.remove('is-switching');
+      void section.offsetWidth; // перезапуск анимации, если переключают быстро
+      section.classList.add('is-switching');
+    }
     section.dataset.mode = mode;
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    placeThumb();
     renderPackages(mode);
     section.querySelectorAll('[data-wa-winter]').forEach((link) => {
       link.href = whatsappLink(mode === 'winter' ? link.dataset.waWinter : link.dataset.wa);
@@ -188,7 +219,9 @@ function setupQuiz() {
       step.hidden = i !== index;
     });
     stepNumber.textContent = index + 1;
-    progressBar.style.width = ((index + 1) / steps.length) * 100 + '%';
+    // Полоска на всю ширину, лишнее справа срезается — так она растет плавно (css/style.css)
+    const done = ((index + 1) / steps.length) * 100;
+    progressBar.style.clipPath = 'inset(0 ' + (100 - done).toFixed(2) + '% 0 0 round 999px)';
     backButton.hidden = index === 0;
     nextText.textContent = index === steps.length - 1 ? nextText.dataset.last : nextText.dataset.next;
     errorText.hidden = true;
@@ -311,13 +344,16 @@ function setupQuiz() {
     const title = fillById('result-title', { name: packageName });
 
     // Отмеченная техника
+    // (список отмеченной техники убран из результата — если вернуть <ul id="result-chips">, он заполнится)
     const chips = document.getElementById('result-chips');
-    chips.innerHTML = '';
-    applianceInputs.forEach((input) => {
-      const item = document.createElement('li');
-      item.textContent = optionName(input);
-      chips.append(item);
-    });
+    if (chips) {
+      chips.innerHTML = '';
+      applianceInputs.forEach((input) => {
+        const item = document.createElement('li');
+        item.textContent = optionName(input);
+        chips.append(item);
+      });
+    }
 
     // Сколько продержится без сети
     const autonomy = document.getElementById('result-autonomy');
@@ -363,6 +399,10 @@ function setupQuiz() {
     ];
     waButton.href = whatsappLink(message.join('\n'));
 
+    // Нижняя кнопка WhatsApp на телефоне тоже отправляет этот расчет
+    const mobileWa = document.querySelector('.mobile-bar .btn--wa');
+    if (mobileWa) mobileWa.href = waButton.href;
+
     document.getElementById('result-package-link').href = '#pkg-' + r.packageId;
 
     questions.hidden = true;
@@ -396,7 +436,8 @@ function setupQuiz() {
   const SCALE_KW = 13; // сколько кВт помещается в полоску
   const PEAK_HOURS = 4;
   const num = (n) => n.toLocaleString(LOCALE, { maximumFractionDigits: 1 });
-  const pct = (kw) => Math.min(100, (kw / SCALE_KW) * 100) + '%';
+  const share = (kw) => Math.min(100, Math.max(0, (kw / SCALE_KW) * 100)); // доля полоски, %
+  const pct = (kw) => share(kw) + '%';
 
   const boxes = root.querySelectorAll('input[data-kw]');
   const rowNow = document.getElementById('row-now');
@@ -406,10 +447,13 @@ function setupQuiz() {
   const rentEl = document.getElementById('sim-rent');
   const waEl = document.getElementById('sim-wa');
 
+  // parts — отрезки [начало, длина] в кВт. Отрезок занимает всю дорожку,
+  // а видимую часть вырезает clip-path: так полоска меняется плавно (css/style.css, .meter__fill)
   function setRow(row, parts, limit, text, icon) {
     row.querySelectorAll('.meter__fill').forEach((fill, i) => {
-      fill.style.left = pct(parts[i][0]);
-      fill.style.width = pct(parts[i][1]);
+      const from = share(parts[i][0]);
+      const to = share(parts[i][0] + parts[i][1]);
+      fill.style.clipPath = 'inset(0 ' + (100 - to).toFixed(2) + '% 0 ' + from.toFixed(2) + '% round 999px)';
     });
     row.querySelector('.meter__limit').style.left = pct(limit);
     row.querySelector('.meter__text span').textContent = text;
@@ -430,7 +474,9 @@ function setupQuiz() {
   }
 
   function update() {
-    const limit = Number(root.querySelector('input[name="limit"]:checked').value);
+    // Выбор лимита убрали ради простоты: считаем по 3 кВт (или по data-limit у секции)
+    const limitInput = root.querySelector('input[name="limit"]:checked');
+    const limit = limitInput ? Number(limitInput.value) : Number(root.dataset.limit || 3);
     let load = 0;
     boxes.forEach((box) => { if (box.checked) load += Number(box.dataset.kw); });
     load = Math.round(load * 10) / 10;
@@ -484,28 +530,40 @@ function setupQuiz() {
 /* ---------- 9. Переключатель темы ---------- */
 
 // Выбор запоминается в браузере; при первом заходе берется тема системы (см. скрипт в <head>)
+// Смена темы — короткое перетекание всей страницы (View Transitions), без резкой вспышки.
+// Где браузер так не умеет — тема меняется сразу
+function setTheme(next) {
+  const html = document.documentElement;
+  html.classList.add('theme-switching'); // цвета меняются разом, без отдельных анимаций кнопок
+  html.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) { /* без запоминания */ }
+  syncThemeColor();
+  void html.offsetWidth;
+  html.classList.remove('theme-switching');
+}
+
 document.querySelectorAll('.theme-toggle').forEach((button) => {
   button.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) { /* без запоминания */ }
-    syncThemeColor();
+    if (document.startViewTransition) {
+      document.startViewTransition(() => setTheme(next));
+    } else {
+      setTheme(next);
+    }
   });
 });
 
 /* ---------- 10. Шапка при прокрутке ---------- */
 
-// Над темным первым экраном шапка прозрачная, после прокрутки — со своим фоном.
-// Цвет строки состояния телефона (theme-color) меняется вместе с шапкой.
+// После прокрутки у шапки появляется тонкая линия снизу.
+// Цвет строки состояния телефона (theme-color) совпадает с фоном страницы и темой.
 const header = document.querySelector('.header');
-const hasDarkTop = Boolean(document.querySelector('.hero, .page-head'));
 const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
 
 function syncThemeColor() {
-  const solid = !hasDarkTop || header.classList.contains('is-scrolled') || document.body.classList.contains('menu-open');
   const dark = document.documentElement.dataset.theme === 'dark';
-  // Цвета совпадают с верхом первого экрана и фоном шапки (css/style.css)
-  const color = !solid ? (dark ? '#04140e' : '#e2f4eb') : dark ? '#0a130f' : '#ffffff';
+  // Цвета совпадают с --bg в css/style.css
+  const color = dark ? '#0f0f10' : '#f1f4f8';
   themeColorMetas.forEach((meta) => { meta.content = color; });
 }
 
@@ -525,14 +583,14 @@ if (header) {
 
 /* ---------- 11. Плавное появление блоков ---------- */
 
-// Блоки ниже первого экрана плавно поднимаются, когда до них доходит прокрутка.
-// Карточки, которые появляются вместе, идут друг за другом с шагом 70 мс.
+// Блоки ниже первого экрана мягко поднимаются на 16px, когда до них доходит прокрутка.
+// Анимируем группы целиком (заголовок, сетку карточек), а не каждую карточку —
+// так движения меньше и страница читается спокойнее. Соседние группы идут с шагом 60 мс.
 // Что уже видно при загрузке — не трогаем, чтобы ничего не мигало.
 const REVEAL = [
-  '.section__head', '.pain', '.sim', '.quiz', '.package', '.packages__hint',
-  '.compare', '.smog__points li', '.wind__pros li', '.wind__cons',
-  '.teaser__item', '.steps li', '.faq__list details', '.final__box',
-  '.product', '.catalog-hint',
+  '.section__head', '.pains', '.sim', '.winter__side', '.day', '.quiz',
+  '.packages', '.smog__points', '.ev', '.wind__body', '.teaser__list', '.steps',
+  '.faq__list', '.final__box', '.products', '.catalog-hint',
 ].join(',');
 
 if ('IntersectionObserver' in window) {
@@ -541,7 +599,7 @@ if ('IntersectionObserver' in window) {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      const delay = Math.min(order, 5) * 70;
+      const delay = Math.min(order, 3) * 60;
       el.style.transitionDelay = delay + 'ms';
       el.classList.add('is-visible');
       order++;
@@ -552,7 +610,7 @@ if ('IntersectionObserver' in window) {
         el.style.transitionDelay = '';
       }, 700 + delay + 50);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -10% 0px' });
 
   document.querySelectorAll(REVEAL).forEach((el) => {
     if (el.getBoundingClientRect().top < window.innerHeight) return;
@@ -561,85 +619,168 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-/* ---------- 12. Ползунок «смог / чистый воздух» ---------- */
+/* ---------- 12. Плавная прокрутка колесом мыши ---------- */
 
-// Мышью — нажать и тянуть (или просто щелкнуть). Пальцем — вести по фото влево-вправо,
-// вертикальное движение листает страницу. С клавиатуры — стрелками (это обычный input range).
-// Когда блок впервые появляется на экране, ползунок один раз слегка «качается» — подсказка, что его можно двигать.
-document.querySelectorAll('[data-compare]').forEach((box) => {
-  const smog = box.querySelector('.compare__smog');
-  const handle = box.querySelector('.compare__handle');
-  const range = box.querySelector('.compare__range');
-  let dragging = false;
-  let hintFrame = 0;
+// Только колесо мыши на компьютере. Тачпад, телефон, клавиши, ползунок и ссылки-якоря
+// прокручивают страницу как обычно, а при «Уменьшить движение» в системе всё выключено.
+//
+// Как устроено: каждый щелчок колеса двигает цель на свой шаг, а страница едет к цели
+// и тормозит за DURATION мс. Скорость передается от щелчка к щелчку без скачков
+// (кривая Эрмита: старт с текущей скоростью, финиш с нулевой), поэтому при быстром
+// вращении страница разгоняется плавно, без рывков. Торможение заканчивается за конечное
+// время, а не «бесконечно» (как у затухающих lerp), поэтому в конце страница не ползет
+// по пикселю. Позиция округляется до пикселя экрана — текст при движении остается четким.
+(function () {
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const html = document.documentElement;
+  const DURATION = 440; // мс: дольше — «плывет», короче — почти как без сглаживания
 
-  function setPosition(percent) {
-    const p = Math.min(100, Math.max(0, percent));
-    smog.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-    handle.style.transform = 'translateX(' + p + '%)';
-    range.value = Math.round(p);
+  let animating = false;
+  let moving = false; // кривая уже построена (после первого кадра)
+  let pending = 0; // щелчки, пришедшие между кадрами, px
+  let p0 = 0; // откуда едем, px
+  let v0 = 0; // с какой скоростью стартовали, px/мс
+  let p1 = 0; // куда едем, px
+  let t0 = 0; // когда стартовали (время кадра)
+  let dur = DURATION; // за сколько мс доедем (короче, если цель близко, а скорость большая)
+  let lastSet = 0; // куда мы сами прокрутили в прошлом кадре
+  let trackpadUntil = 0;
+
+  // Позиция и скорость на момент now: кубическая кривая Эрмита
+  function sample(now) {
+    const s = Math.min(1, Math.max(0, (now - t0) / dur));
+    const d = p1 - p0;
+    const p = p0 + v0 * dur * (s - 2 * s * s + s * s * s) + d * (3 * s * s - 2 * s * s * s);
+    const v = v0 * (1 - 4 * s + 3 * s * s) + (d / dur) * (6 * s - 6 * s * s);
+    return { p: p, v: v, done: s >= 1 };
   }
 
-  function moveTo(clientX) {
-    const rect = box.getBoundingClientRect();
-    setPosition(((clientX - rect.left) / rect.width) * 100);
+  function stop() {
+    pending = 0;
+    if (!animating) return;
+    animating = false;
+    moving = false;
+    html.style.scrollBehavior = '';
   }
 
-  function stopHint() {
-    cancelAnimationFrame(hintFrame);
-    hintFrame = 0;
+  // Новые щелчки встраиваются в движение в начале кадра — по часам кадра, без скачка
+  function retarget(now) {
+    const max = html.scrollHeight - window.innerHeight;
+    const state = moving ? sample(now) : { p: window.scrollY, v: 0 };
+    const target = Math.max(0, Math.min(max, (moving ? p1 : state.p) + pending));
+    const dist = target - state.p;
+    pending = 0;
+
+    // Первый щелчок или поворот колеса в обратную сторону — сразу в движение с ровным торможением.
+    // Иначе продолжаем с текущей скоростью; если цель близко, тормозим быстрее, а не срезаем скорость.
+    // Так в конце всегда ровное торможение до нуля, без перелета и без «ползания» по пикселю
+    let v = state.v;
+    dur = DURATION;
+    const fresh = !moving || v * dist <= 0;
+    if (fresh) v = (2 * dist) / DURATION;
+    else if (Math.abs(v) * DURATION > 2 * Math.abs(dist)) {
+      dur = (2 * dist) / v;
+      if (dur < 60) {
+        dur = 60;
+        v = (2 * dist) / dur;
+      }
+    }
+
+    // Первый щелчок считаем начатым кадр назад — страница трогается в этом же кадре
+    t0 = moving ? now : now - 16;
+    p0 = state.p;
+    v0 = v;
+    p1 = target;
+    moving = true;
   }
 
-  box.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    stopHint();
-    dragging = true;
-    box.classList.add('is-dragging');
-    box.setPointerCapture(event.pointerId);
-    // Мышь — сразу к месту щелчка. Палец — только когда поведет вбок: иначе ползунок прыгал бы при прокрутке
-    if (event.pointerType === 'mouse') moveTo(event.clientX);
+  // Колесо дает крупные целые шаги по вертикали, тачпад — мелкие и дробные, часто вбок
+  function isMouseWheel(e) {
+    if (e.deltaMode !== 0) return true; // строки или страницы — так присылает колесо Firefox
+    if (e.deltaX !== 0) return false;
+    const d = Math.abs(e.deltaY);
+    return d >= 40 && (Number.isInteger(d) || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0));
+  }
+
+  // Можно ли прокрутить вложенный блок в эту сторону — тогда он крутится сам, как обычно
+  function scrollsInside(el, dy) {
+    for (; el && el !== document.body && el !== html; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      const overflow = getComputedStyle(el).overflowY;
+      if (overflow !== 'auto' && overflow !== 'scroll') continue;
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  }
+
+  function frame(now) {
+    if (!animating) return;
+    // Страницу прокрутил кто-то другой (ползунок, клавиши, поиск по странице) — уступаем
+    if (Math.abs(window.scrollY - lastSet) > 2) {
+      stop();
+      return;
+    }
+    if (pending !== 0) retarget(now);
+    if (!moving) {
+      stop();
+      return;
+    }
+    const state = sample(now);
+    const dpr = window.devicePixelRatio || 1;
+    window.scrollTo(0, state.done ? p1 : Math.round(state.p * dpr) / dpr);
+    lastSet = window.scrollY;
+    if (state.done) {
+      stop();
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('wheel', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // масштаб, прокрутка вбок
+    if (!finePointer.matches || reduceMotion.matches || document.body.classList.contains('menu-open')) {
+      stop();
+      return;
+    }
+    const now = performance.now();
+    if (!isMouseWheel(e)) {
+      trackpadUntil = now + 300; // тачпад: и его инерцию тоже не трогаем
+      stop();
+      return;
+    }
+    if (now < trackpadUntil) {
+      stop();
+      return;
+    }
+
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 40;
+    else if (e.deltaMode === 2) dy *= window.innerHeight * 0.9;
+    if (scrollsInside(e.target, dy)) {
+      stop();
+      return;
+    }
+
+    e.preventDefault();
+    if (!animating) {
+      const max = html.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      if ((dy < 0 && y <= 0) || (dy > 0 && y >= max - 0.5)) return; // уже у края страницы
+      animating = true;
+      moving = false;
+      lastSet = y;
+      html.style.scrollBehavior = 'auto'; // наша анимация вместо встроенной
+      requestAnimationFrame(frame);
+    }
+    pending += dy;
+  }, { passive: false });
+
+  // Любое другое действие пользователя сразу останавливает плавную прокрутку
+  ['keydown', 'pointerdown', 'touchstart'].forEach((type) => {
+    window.addEventListener(type, stop, { capture: true, passive: true });
   });
-
-  box.addEventListener('pointermove', (event) => {
-    if (dragging) moveTo(event.clientX);
-  });
-
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => {
-    box.addEventListener(type, () => {
-      dragging = false;
-      box.classList.remove('is-dragging');
-    });
-  });
-
-  range.addEventListener('input', () => {
-    stopHint();
-    setPosition(Number(range.value));
-  });
-
-  setPosition(50);
-
-  // Подсказка: 50 → 35 → 65 → 50 за 1,6 с, плавно. При «меньше движения» в системе — без нее
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const KEYS = [50, 35, 65, 50];
-  const hintObserver = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return;
-    hintObserver.disconnect();
-    setTimeout(() => {
-      if (dragging || Number(range.value) !== 50) return; // человек уже двигает сам
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / 1600);
-        const part = Math.min(KEYS.length - 2, Math.floor(t * (KEYS.length - 1)));
-        const local = t * (KEYS.length - 1) - part;
-        setPosition(KEYS[part] + (KEYS[part + 1] - KEYS[part]) * easeInOut(local));
-        if (t < 1) hintFrame = requestAnimationFrame(step);
-      };
-      hintFrame = requestAnimationFrame(step);
-    }, 900);
-  }, { threshold: 0.6 });
-  hintObserver.observe(box);
-});
+})();
 
 /* ---------- 7. Иконки ---------- */
 
@@ -647,3 +788,9 @@ document.querySelectorAll('[data-compare]').forEach((box) => {
 if (window.lucide) {
   lucide.createIcons();
 }
+
+// Страница готова: с этого момента иконки и карточки, которые появляются, делают это плавно
+// (до этого класса при загрузке ничего не анимируется — css/style.css, раздел 18)
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => document.documentElement.classList.add('ui-ready'));
+});
